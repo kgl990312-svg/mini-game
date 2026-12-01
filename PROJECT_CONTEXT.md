@@ -275,7 +275,8 @@
 - 효과음: [미정]
 - 파일 위치: 사이트에 쓰는 이미지는 src/assets/ (common/mallang 말랑이 768, common/mallang-trim 여백 잘라낸 말랑이, common/items 아이템 768, common/items-icon 여백 잘라낸 아이템, P02/trim 여백 잘라낸 게임 오브젝트, P02 안내 손가락·결과 효과·주사위, common/logo.svg 로고). 원본 보관은 assets/ (글꼴 파일은 assets/fonts, 로고 제작용이며 사이트에는 올리지 않음) (출처: 사용자 답변 2026-11-30)
 - 구현 참고 자료: docs/design-system (디자인 규칙·tokens.css), docs/html (정답 화면), docs/png (화면 이미지) (출처: 사용자 답변 2026-11-30)
-  - assets/의 원본 기본 캐릭터 Edit_the_attached_character_image._86aa15fe.png는 이미지 제작용이라 사이트에는 쓰지 않음 (출처: assets)
+  - assets/의 원본 기본 캐릭터 mallang_base.png(이전 이름 Edit_the_attached_character_image._86aa15fe.png)는 이미지 제작용이라 사이트에는 쓰지 않음 (출처: assets)
+  - assets/ 정리 (2026-12-01): 이미지 생성 중간 단계·시안·중복 파일 34개와 글꼴 zip(풀린 폴더와 같음)을 지움 (git 기록에 남아 있음). 남은 원본: item_* 48개, mallang_* (angry·happy·sad·base), obj_* 8개, guide_finger.png(안내 손가락), dice.png(주사위), result_burst_angry.png·result_burst_happy.png(결과 효과), fonts/. obj_angry_cloud·obj_angry_drop은 예전 화나요 규칙의 원본이라 남겨 둠
 
 ## 7. 반응형 기준
 - 모바일 헤더와 메뉴: 메뉴 없음. 상단 바만 있음 — 오른쪽 소리 버튼 (모든 페이지), 왼쪽 나가기 버튼 (P02, P03) (출처: 04-site-wireframe.md)
