@@ -29,15 +29,35 @@ export const DATA = {
     special_shoes: ['오로라 부츠', '은하수 운동화', '진주 구두'],
     special_acc: ['오로라 리본', '은하수 별 머리띠', '진주 티아라']
   },
-  worries: [
-    { text: '친구랑 싸웠어', comfort: '많이 서운했겠다' },
-    { text: '부모님께 혼났어', comfort: '오늘 마음이 많이 무거웠지' },
-    { text: '공부·성적이 걱정돼', comfort: '걱정되는 마음, 충분히 이해해' },
-    { text: '상사한테 혼났어', comfort: '오늘 정말 속상했겠다' },
-    { text: '일이 너무 힘들어', comfort: '오늘 하루 정말 고생 많았어' },
-    { text: '연인이랑 다퉜어', comfort: '마음이 많이 복잡했겠다' },
-    { text: '그냥 슬퍼요', comfort: '이유가 없어도 슬플 수 있어' }
-  ],
+  /* 슬퍼요 질문 4개 (2026-12-01 결정) — 답할 때마다 아이템 1개 (상의 → 하의 → 신발 → 액세서리)
+     2번 질문은 1번 답에 따라 바뀜. 위로 한마디는 1·2번 답 조합 + 4번 답으로 정해짐 */
+  sad: {
+    q1: {
+      text: '오늘은 무슨 일이 있었나요?',
+      options: [
+        { id: 'fight', text: '싸웠어' },
+        { id: 'scolded', text: '혼났어' },
+        { id: 'worry', text: '걱정돼' },
+        { id: 'tired', text: '힘들어' },
+        { id: 'just', text: '그냥 슬퍼요' }
+      ]
+    },
+    q2: {
+      fight: { text: '누구랑 싸웠나요?', options: ['친구', '가족', '연인', '직장 사람'],
+        comfort: ['친구랑 다퉈서 많이 서운했겠다', '가족이라 더 마음이 아팠겠다', '마음이 많이 복잡했겠다', '일하면서 부딪혀서 많이 지쳤겠다'] },
+      scolded: { text: '누구한테 혼났나요?', options: ['부모님', '선생님', '상사', '기타'],
+        comfort: ['오늘 마음이 많이 무거웠지', '혼나서 많이 속상했겠다', '오늘 정말 속상했겠다', '혼나서 마음이 많이 상했겠다'] },
+      worry: { text: '무엇이 걱정되나요?', options: ['공부·성적', '일', '관계', '미래'],
+        comfort: ['걱정되는 마음, 충분히 이해해', '일 걱정에 마음이 무거웠겠다', '사람 사이 고민은 정말 어렵지', '앞날이 막막하게 느껴질 수 있어'] },
+      tired: { text: '무엇이 힘든가요?', options: ['일', '공부', '사람', '몸'],
+        comfort: ['오늘 하루 정말 고생 많았어', '공부하느라 정말 애썼어', '사람 때문에 많이 지쳤겠다', '몸이 힘들면 마음도 같이 힘들지'] },
+      just: { text: '언제부터 슬펐나요?', options: ['오늘', '며칠 전', '오래전', '모르겠어'],
+        comfort: ['이유가 없어도 슬플 수 있어', '며칠 동안 많이 힘들었겠다', '오래 혼자 버텨 왔구나', '모르겠는 마음도 괜찮아'] }
+    },
+    q3: { text: '지금 마음은 어때요?', options: ['속상해', '억울해', '외로워', '지쳤어'] },
+    q4: { text: '지금 가장 필요한 건 뭐예요?', options: ['위로', '휴식', '응원', '혼자만의 시간'],
+      comfort: ['내가 옆에 있어 줄게', '오늘은 푹 쉬어도 돼', '넌 정말 잘하고 있어', '천천히 쉬어 가도 괜찮아'] }
+  },
   game: {
     segmentSeconds: 10,
     /* 화나요: 콤보 3부터 콤보 타임 — 세 말랑이가 섞여 나옴(화난 말랑이 50%), 1.5배 빨라지고 2초 만에 사라짐, 화난 말랑이 +2점 (2026-12-01 결정) */
@@ -74,6 +94,19 @@ export const Item = {
 
 export const mallangImg = (mood) => asset(`common/mallang/mallang_${mood}.webp`);
 export const mallangTrimImg = (mood) => asset(`common/mallang-trim/mallang_${mood}.webp`);
+
+/* 슬퍼요 질문: step(0~3)과 지금까지의 답으로 질문·버튼을 만듦. answers = [1번 id, 2번 번호, 3번 번호, 4번 번호] */
+export function sadQuestion(step, answers) {
+  const q = DATA.sad;
+  if (step === 0) return { text: q.q1.text, options: q.q1.options.map((o) => o.text) };
+  if (step === 1) return q.q2[answers[0]];
+  return step === 2 ? q.q3 : q.q4;
+}
+
+/* 슬퍼요 위로 한마디: [1·2번 답에 맞춘 말, 4번 답에 맞춘 말] */
+export function sadComfort(answers) {
+  return [DATA.sad.q2[answers[0]].comfort[answers[1]], DATA.sad.q4.comfort[answers[3]]];
+}
 
 /* 감정 아이템: 칸마다 3개 중 무작위 1개 */
 export function randomItem(mood, slot) {

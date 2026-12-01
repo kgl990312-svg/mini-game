@@ -16,7 +16,7 @@ const VIEWS = {
   home: HomeView,
   guide: GuideView,       /* P02-S01 안내 · 3·2·1 (화나요·좋아요) */
   game: GameView,         /* P02-S02 게임 (화나요·좋아요) */
-  worry: WorryView,       /* P02-S03 고민 선택 (슬퍼요) */
+  worry: WorryView,       /* P02-S03 마음 질문 4개 (슬퍼요) */
   note: NoteView,         /* P02-S04 쪽지 날려 보내기 (슬퍼요) */
   result: ResultView,     /* P02-S05 결과 */
   decorate: DecorateView, /* P03 꾸미기 */
@@ -26,13 +26,15 @@ const VIEWS = {
 /* 나가기: 잃을 것이 있을 때만 확인 팝업 */
 const EXIT_TEXT = {
   game: ['지금 나가면 아이템을 받을 수 없어요.', '나갈까요?'],
+  worry: ['지금 나가면 받은 아이템이 사라져요.', '나갈까요?'],
+  note: ['지금 나가면 받은 아이템이 사라져요.', '나갈까요?'],
   result: ['지금 나가면 받은 아이템이 사라져요.', '나갈까요?'],
   decorate: ['지금 나가면 꾸민 말랑이가', '저장되지 않아요. 나갈까요?']
 };
 
 const MOOD_BG = { angry: 'var(--color-bg-angry)', happy: 'var(--color-bg-happy)', sad: 'var(--color-bg-sad)' };
 
-const emptyState = (mood = null) => ({ mood, worry: null, items: {}, specials: [], worn: {} });
+const emptyState = (mood = null) => ({ mood, answers: [], items: {}, specials: [], worn: {}, score: 0 });
 
 export default function App() {
   const [view, setView] = useState('home');
@@ -78,9 +80,11 @@ export default function App() {
   }, []);
 
   const askExit = useCallback(() => {
-    if (!EXIT_TEXT[view]) { go('home'); return; }
+    /* 슬퍼요 질문은 아직 하나도 답하지 않았으면 잃을 게 없으니 바로 나감 */
+    const nothingYet = view === 'worry' && Object.keys(state.items).length === 0;
+    if (!EXIT_TEXT[view] || nothingYet) { go('home'); return; }
     setPopup({ kind: 'exit' });
-  }, [view, go]);
+  }, [view, go, state.items]);
 
   const ctx = useMemo(() => ({
     view, go, state, setState, sound, toggleSound, askExit, chooseMood, setPopup,

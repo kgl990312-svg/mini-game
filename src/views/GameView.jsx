@@ -19,8 +19,8 @@ export default function GameView() {
       area: areaRef.current,
       progressEl: progressRef.current,
       fills: [...progressRef.current.querySelectorAll('.game-progress__fill')],
-      onFinish: ({ items, specials }) => {
-        setState((s) => ({ ...s, items, worn: { ...items }, specials }));
+      onFinish: ({ items, score }) => {
+        setState((s) => ({ ...s, items, worn: { ...items }, specials: [], score }));
         go('result');
       }
     });

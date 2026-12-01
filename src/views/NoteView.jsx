@@ -1,16 +1,16 @@
-/* P02-S04 쪽지 날려 보내기 (슬퍼요) — 쪽지를 위로 밀어 날려 보내기 (조작 한 번) */
+/* P02-S04 쪽지 날려 보내기 (슬퍼요) — 쪽지를 위로 밀어 날려 보내기 (조작 한 번)
+   아이템 4개는 앞의 질문 화면에서 이미 받음 (2026-12-01) */
 import { useEffect, useRef } from 'react';
 import { useApp } from '../AppContext.js';
 import { asset } from '../lib/assets.js';
 import { Sound } from '../lib/sound.js';
-import { DATA, randomItem } from '../data/data.js';
 import View from '../components/View.jsx';
 import TopBar from '../components/TopBar.jsx';
 
 const REST = 'rotate(-6deg)';
 
 export default function NoteView() {
-  const { state, setState, go } = useApp();
+  const { go } = useApp();
   const paperRef = useRef(null);
   const drag = useRef({ startY: null, dy: 0, sent: false });
   const timer = useRef(0);
@@ -23,9 +23,6 @@ export default function NoteView() {
   const send = () => {
     const d = drag.current, paper = paperRef.current;
     if (d.sent) return; d.sent = true;
-    const items = {};
-    DATA.slots.forEach((s) => { items[s] = randomItem(state.mood, s); });   /* 칸마다 1개, 위로 아이템 4개 */
-    setState((s) => ({ ...s, items, worn: { ...items } }));
     paper.classList.add('is-flying');
     Sound.play('whoosh');
     paper.style.transform = 'translateY(-520px) rotate(-14deg) scale(.7)';
