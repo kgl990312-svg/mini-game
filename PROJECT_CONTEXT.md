@@ -298,6 +298,8 @@
   - 이미지 형식: src/assets의 이미지는 모두 WebP(화질 90) — 2026-12-01 PNG에서 바꿈 (27.6MB → 1.3MB). 원본 PNG는 루트 assets 폴더에 있음. 새 이미지를 넣을 때도 WebP로 바꿔서 넣음. 저장 버튼으로 받는 파일은 그대로 PNG
   - 실행: npm run dev (개발) · npm run build (dist 폴더로 빌드) · npm run preview. 옮기기 전 코드는 git 기록(첫 커밋 dfeebd8)에 남아 있음 (legacy 폴더는 2026-12-01 삭제)
 - 배포 방법: GitHub Pages (출처: 답변)
+  - 배포 주소: https://kgl990312-svg.github.io/mini-game/ / 저장소: https://github.com/kgl990312-svg/mini-game (2026-12-01 첫 배포)
+  - main 브랜치에 올리면(git push) .github/workflows/deploy.yml이 자동으로 빌드·배포
 
 ## 9. 아직 정하지 않은 사항
 - [미정] 항목 / 다시 묻을 제작 단계:
