@@ -84,7 +84,6 @@ export function createHappyGame(area, game) {
     if (it.kind !== target) {
       /* 받을 것이 아닌 걸 받으면 점수 없이 콤보만 끊기고 바구니가 도리도리 */
       combo = 0; setExcited(false);
-      Sound.play('oops');
       catcher.animate([{ translate: '0 0' }, { translate: '-8px 0' }, { translate: '8px 0' }, { translate: '-5px 0' }, { translate: '0 0' }], { duration: 300 });
       return;
     }

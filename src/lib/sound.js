@@ -2,7 +2,7 @@
    소리 버튼을 켰을 때만 남. 처음에는 꺼진 상태.
    필수 7개: pop(터짐) catch(받기) get(획득) whoosh(쪽지) dice(주사위) dress(입히기) save(저장)
    콤보는 pop·catch를 음만 높여 재생
-   추가: oops(좋아요에서 색종이·별사탕을 잘못 받음 + 화나요 콤보 타임에 다른 말랑이를 누름 — 필요 없으면 src/game/happyGame.js·angryGame.js의 Sound.play('oops') 한 줄씩 지우면 됨) */
+   2026-12-01: 기분이 안 좋은 사람을 생각해 전체 볼륨을 절반(1.6 → 0.8)으로 낮추고, 잘못 눌렀을 때의 'oops'(뿌웅) 소리는 뺌 */
 export const Sound = {
   enabled: false,   /* 소리 버튼 상태 — App이 바꿔 줌 */
   ctx: null,
@@ -12,12 +12,12 @@ export const Sound = {
     if (!this.ctx) this.ctx = new AC();
     if (this.ctx.state === 'suspended') this.ctx.resume();
   },
-  /* 전체 볼륨 1.6배 + 리미터 (소리가 겹쳐 너무 커지면 눌러 줌) */
+  /* 전체 볼륨 0.8배(부드럽게, 2026-12-01 이전 1.6) + 리미터 (소리가 겹쳐 너무 커지면 눌러 줌) */
   out() {
     const c = this.ctx;
     if (c._out) return c._out;
     const g = c.createGain(), lim = c.createDynamicsCompressor();
-    g.gain.value = 1.6;
+    g.gain.value = 0.8;
     lim.threshold.value = -6; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.1;
     g.connect(lim).connect(c.destination);
     c._out = g;
@@ -69,9 +69,6 @@ export const Sound = {
     const k = this.up(combo, 1.3);
     this.tone(t, { type: 'triangle', from: 1320 * k, dur: 0.22, vol: 0.22 });
     this.tone(t, { from: 2640 * k, dur: 0.12, vol: 0.06 });
-  },
-  oops(t) {                          /* 잘못 받음: 낮고 짧은 "뿌웅" (혼내는 느낌 없이 가볍게) */
-    this.tone(t, { type: 'triangle', from: 330, to: 180, dur: 0.18, vol: 0.2 });
   },
   get(t) {                           /* 구간 아이템 획득: 짧은 축하음 (도-미-솔-도) */
     [523, 659, 784, 1047].forEach((f, i) => this.tone(t, { type: 'triangle', from: f, dur: 0.18, vol: 0.18, delay: i * 0.08 }));

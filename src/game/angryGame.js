@@ -101,7 +101,6 @@ export function createAngryGame(area, game) {
   /* 좋아요·슬퍼요 말랑이 터치: 점수 없이 콤보만 끊김 */
   function wrong(pc) {
     pc.done = true;
-    Sound.play('oops');
     pc.el.classList.add('is-wrong');
     setTimeout(() => pc.el.remove(), 450);
     breakCombo();
