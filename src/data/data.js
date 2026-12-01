@@ -30,7 +30,7 @@ export const DATA = {
     special_acc: ['오로라 리본', '은하수 별 머리띠', '진주 티아라']
   },
   /* 슬퍼요 질문 4개 (2026-12-01 결정) — 답할 때마다 아이템 1개 (상의 → 하의 → 신발 → 액세서리)
-     2번 질문은 1번 답에 따라 바뀜. 위로 한마디는 1·2번 답 조합 + 4번 답으로 정해짐 */
+     2번 질문은 1번 답에 따라 바뀜. 위로는 세 줄: 3번 답 + 1·2번 답 조합 + 4번 답 (2026-12-01) */
   sad: {
     q1: {
       text: '오늘은 무슨 일이 있었나요?',
@@ -54,12 +54,14 @@ export const DATA = {
       just: { text: '언제부터 슬펐나요?', options: ['오늘', '며칠 전', '오래전', '모르겠어'],
         comfort: ['이유가 없어도 슬플 수 있어', '며칠 동안 많이 힘들었겠다', '오래 혼자 버텨 왔구나', '모르겠는 마음도 괜찮아'] }
     },
-    q3: { text: '지금 마음은 어때요?', options: ['속상해', '억울해', '외로워', '지쳤어'] },
+    q3: { text: '지금 마음은 어때요?', options: ['속상해', '억울해', '외로워', '지쳤어'],
+      comfort: ['많이 속상했구나', '억울한 마음이 들었구나', '많이 외로웠구나', '많이 지쳤구나'] },
     q4: { text: '지금 가장 필요한 건 뭐예요?', options: ['위로', '휴식', '응원', '혼자만의 시간'],
       comfort: ['내가 옆에 있어 줄게', '오늘은 푹 쉬어도 돼', '넌 정말 잘하고 있어', '천천히 쉬어 가도 괜찮아'] }
   },
   game: {
     segmentSeconds: 10,
+    rerollSpecialRate: 0.3,   /* 다시 뽑기에서 특별 아이템이 나올 확률 */
     /* 화나요: 콤보 3부터 콤보 타임 — 세 말랑이가 섞여 나옴(화난 말랑이 50%), 1.5배 빨라지고 2초 만에 사라짐, 화난 말랑이 +2점 (2026-12-01 결정) */
     angry: { rateStart: 1, rateEnd: 3, lifeSeconds: 3, comboFrom: 3, comboRateBoost: 1.5, comboLifeSeconds: 2, comboAngryRate: 0.5, comboScore: 2 },
     happy: {
@@ -103,9 +105,9 @@ export function sadQuestion(step, answers) {
   return step === 2 ? q.q3 : q.q4;
 }
 
-/* 슬퍼요 위로 한마디: [1·2번 답에 맞춘 말, 4번 답에 맞춘 말] */
+/* 슬퍼요 위로 세 줄: [3번 답(지금 마음)을 알아주는 말, 1·2번 답에 맞춘 말, 4번 답에 맞춘 말] */
 export function sadComfort(answers) {
-  return [DATA.sad.q2[answers[0]].comfort[answers[1]], DATA.sad.q4.comfort[answers[3]]];
+  return [DATA.sad.q3.comfort[answers[2]], DATA.sad.q2[answers[0]].comfort[answers[1]], DATA.sad.q4.comfort[answers[3]]];
 }
 
 /* 감정 아이템: 칸마다 3개 중 무작위 1개 */
@@ -113,13 +115,21 @@ export function randomItem(mood, slot) {
   return `${mood}_${slot}_${1 + Math.floor(Math.random() * 3)}`;
 }
 
-/* 특별 아이템: n개(1~3), 같은 것은 나오지 않음 */
-export function randomSpecials(n) {
-  const all = [];
-  DATA.slots.forEach((s) => { for (let i = 1; i <= 3; i++) all.push(`special_${s}_${i}`); });
-  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  return all.slice(0, Math.max(1, Math.min(3, n)));
+/* 다시 뽑기 (2026-12-01, 이전: 주사위 수만큼 특별 아이템):
+   그 칸에서 아직 안 받은 아이템 하나. 30% 확률로 특별 아이템, 나머지는 그 기분 아이템.
+   한쪽이 다 떨어지면 다른 쪽에서, 둘 다 없으면 null */
+export function drawReroll(mood, slot, owned) {
+  const left = (kind) => [1, 2, 3].map((n) => `${kind}_${slot}_${n}`).filter((id) => !owned.includes(id));
+  const moodLeft = left(mood), specialLeft = left('special');
+  let from = Math.random() < DATA.game.rerollSpecialRate ? specialLeft : moodLeft;
+  if (!from.length) from = from === specialLeft ? moodLeft : specialLeft;
+  return from.length ? from[Math.floor(Math.random() * from.length)] : null;
 }
+export const rerollLeft = (mood, slot, owned) =>
+  [mood, 'special'].flatMap((k) => [1, 2, 3].map((n) => `${k}_${slot}_${n}`)).filter((id) => !owned.includes(id)).length;
+
+/* 받침이 있으면 앞의 말, 없으면 뒤의 말: josa('재킷', '이', '가') → '이' */
+export const josa = (word, withFinal, without) => ((word.charCodeAt(word.length - 1) - 0xac00) % 28 ? withFinal : without);
 
 /* 그려진 요소의 CSS 애니메이션을 처음부터 다시 재생 */
 export function restartClass(el, cls) {

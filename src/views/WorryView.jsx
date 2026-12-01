@@ -4,14 +4,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { Sound } from '../lib/sound.js';
-import { DATA, Item, randomItem, sadQuestion } from '../data/data.js';
+import { DATA, Item, josa, randomItem, sadQuestion } from '../data/data.js';
 import View from '../components/View.jsx';
 import TopBar from '../components/TopBar.jsx';
 
 const TOAST_MS = 1100;   /* 아이템 획득 알림을 보여 주는 시간 */
-
-/* 받침이 있으면 '을', 없으면 '를' (상의를 / 신발을) */
-const eulReul = (word) => ((word.charCodeAt(word.length - 1) - 0xac00) % 28 ? '을' : '를');
 
 export default function WorryView() {
   const { setState, go, paused } = useApp();
@@ -70,7 +67,7 @@ export default function WorryView() {
       </TopBar>
       <div className="worry">
         <div className="worry__main">
-          <p className="worry__step">{step + 1} / 4 · 답하면 {DATA.slotLabel[slot]}{eulReul(DATA.slotLabel[slot])} 받아요</p>
+          <p className="worry__step">{step + 1} / 4 · 답하면 {DATA.slotLabel[slot]}{josa(DATA.slotLabel[slot], '을', '를')} 받아요</p>
           <h1 className="title title--25" ref={titleRef} tabIndex={-1} key={step}>{q.text}</h1>
           <div className="worry__list" key={'list' + step}>
             {q.options.map((text, i) => (

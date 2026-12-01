@@ -34,7 +34,8 @@ const EXIT_TEXT = {
 
 const MOOD_BG = { angry: 'var(--color-bg-angry)', happy: 'var(--color-bg-happy)', sad: 'var(--color-bg-sad)' };
 
-const emptyState = (mood = null) => ({ mood, answers: [], items: {}, specials: [], worn: {}, score: 0 });
+/* rerolls: 남은 다시 뽑기 횟수(주사위로 정함) / extras: 칸별로 다시 뽑아서 더 받은 아이템 */
+const emptyState = (mood = null) => ({ mood, answers: [], items: {}, extras: {}, rerolls: 0, worn: {}, score: 0 });
 
 export default function App() {
   const [view, setView] = useState('home');

@@ -1,11 +1,11 @@
 /* P02-S05 결과 — 세 기분 공통 (2026-12-01 변경)
-   받은 아이템 4개 → '미션을 클리어해서 주사위를 받았어요!' → 주사위를 굴려 나온 수(1~3)만큼 특별 아이템
-   (이전: 화나요·좋아요는 앞 구간보다 점수가 같거나 많으면 특별 아이템 +1, 주사위는 슬퍼요만) */
+   받은 아이템 4개 → '미션을 클리어해서 주사위를 받았어요!' → 나온 수(1~3)만큼 꾸미기에서 '다시 뽑기'
+   (2026-12-01 변경, 이전: 나온 수만큼 특별 아이템. 특별 아이템은 이제 다시 뽑기에서 30% 확률로 나옴) */
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { asset } from '../lib/assets.js';
 import { Sound } from '../lib/sound.js';
-import { DATA, mallangTrimImg, randomSpecials, sadComfort } from '../data/data.js';
+import { DATA, mallangTrimImg, sadComfort } from '../data/data.js';
 import View from '../components/View.jsx';
 import TopBar from '../components/TopBar.jsx';
 import ItemCard from '../components/ItemCard.jsx';
@@ -17,7 +17,7 @@ const NUM_JOSA = { 1: '이', 2: '가', 3: '이' };   /* 1이 / 2가 / 3이 나�
 
 export default function ResultView() {
   const { state, setState, go } = useApp();
-  const { mood, items, specials } = state;
+  const { mood, items } = state;
   const [face, setFace] = useState(0);
   const [phase, setPhase] = useState('idle');   /* idle 굴리기 전 → rolling 굴러가는 중 → landed 멈춤(결과 보여 줌) → done 확인 누름 */
   const [rolled, setRolled] = useState(0);      /* 나온 수 (0 = 아직 안 굴림) */
@@ -60,11 +60,11 @@ export default function ResultView() {
     timers.current.done = setTimeout(() => {
       clearInterval(timers.current.spin);
       setFace(n); setRolled(n); setPhase('landed');
-      setState((s) => ({ ...s, specials: randomSpecials(n) }));
+      setState((s) => ({ ...s, rerolls: n }));
     }, 1200);
   };
 
-  const showSpecials = phase === 'done';
+  const showReroll = phase === 'done';
 
   return (
     <View name="result" tone="mood" label="결과">
@@ -81,21 +81,16 @@ export default function ResultView() {
           <div className="dice" role="img" aria-label={rolled ? `주사위 ${rolled}` : '주사위'}>
             <img src={diceImg(rolled)} alt="" width="56" height="56" />
           </div>
-          <p>미션을 클리어해서 주사위를 받았어요!<br />굴려 주세요</p>
+          <p>미션을 클리어해서 주사위를 받았어요!<br />나온 수만큼 아이템을 다시 뽑을 수 있어요</p>
         </div>
         <button className="btn btn--secondary dice-btn" onClick={roll} disabled={phase !== 'idle'}>
-          {showSpecials ? `주사위 굴리기 · ${rolled}${NUM_JOSA[rolled]} 나왔어요` : '주사위 굴리기'}
+          {showReroll ? `주사위 굴리기 · ${rolled}${NUM_JOSA[rolled]} 나왔어요` : '주사위 굴리기'}
         </button>
-        {showSpecials && (
-          <div>
-            <p className="result__label result__label--special">✦ 특별 아이템 {rolled}개</p>
-            <div className="result__specials">
-              {specials.map((id, i) => <ItemCard key={id} id={id} small delay={i * 120} />)}
-            </div>
-          </div>
+        {showReroll && (
+          <p className="result__reroll">🎲 다시 뽑기 <b>{rolled}번</b>을 받았어요<br /><span>꾸미기에서 마음에 안 드는 아이템을 다시 뽑아요. 가끔 ✦ 특별 아이템도 나와요!</span></p>
         )}
         <div className="result__spacer" />
-        <button className="btn btn--primary" ref={goRef} onClick={() => go('decorate')} disabled={!showSpecials}>말랑이 꾸미러 가기</button>
+        <button className="btn btn--primary" ref={goRef} onClick={() => go('decorate')} disabled={!showReroll}>말랑이 꾸미러 가기</button>
       </div>
 
       {/* 주사위 굴리기 화면: 뒤가 어둡게 흐려지고 가운데 큰 주사위 */}
@@ -105,7 +100,7 @@ export default function ResultView() {
             <img src={diceImg(face)} alt="" />
           </div>
           <p className="dice-stage__text" aria-live="polite">
-            {phase === 'rolling' ? '데굴데굴…' : <><b>{rolled}{NUM_JOSA[rolled]} 나왔어요!</b><br />특별 아이템 {rolled}개를 받았어요</>}
+            {phase === 'rolling' ? '데굴데굴…' : <><b>{rolled}{NUM_JOSA[rolled]} 나왔어요!</b><br />다시 뽑기 {rolled}번을 받았어요</>}
           </p>
           {phase === 'landed' && (
             <button className="btn btn--primary dice-stage__ok" ref={okRef} onClick={() => setPhase('done')}>확인</button>
@@ -126,14 +121,14 @@ function GameHero({ mood }) {
   );
 }
 
-/* 슬퍼요: 효과 없이 말풍선으로 위로 두 줄 */
+/* 슬퍼요: 효과 없이 말풍선으로 위로 세 줄 */
 function SadHero() {
   const { state } = useApp();
-  const [comfort, cheer] = sadComfort(state.answers);
+  const lines = sadComfort(state.answers);
   return (
     <div className="result__sad-hero">
       <img src={mallangTrimImg('sad')} alt="슬픈 파란 말랑이" />
-      <div className="bubble">{comfort}<br />{cheer}</div>
+      <div className="bubble">{lines.map((line, i) => <span key={i} className="bubble__line">{line}</span>)}</div>
     </div>
   );
 }

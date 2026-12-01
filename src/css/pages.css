@@ -218,9 +218,10 @@
 /* 슬퍼요 */
 .result .result__label { margin: 14px 0 8px; font-size: var(--fs-label); }
 .result .result__label--special { margin: 12px 0 8px; }
-.result__sad-hero { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 112px; flex-shrink: 0; }
+.result__sad-hero { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 146px;   /* 말풍선 세 줄 (2026-12-01, 이전 112) */ flex-shrink: 0; }
 .result__sad-hero img { width: 88px; }
-.bubble { max-width: 250px; overflow-wrap: normal; word-break: keep-all; margin-bottom: 56px; padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: var(--color-card); font-size: var(--fs-label); box-shadow: var(--shadow-bubble); }
+.bubble__line { display: block; }
+.bubble { max-width: 250px; overflow-wrap: normal; word-break: keep-all; margin-bottom: 46px; padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: var(--color-card); font-size: var(--fs-label); box-shadow: var(--shadow-bubble); }
 .result .result__title { margin-top: 10px; }
 /* 점수 (화나요·좋아요, 2026-12-01) */
 .result__score { margin: 6px auto 0; padding: 3px 14px; border-radius: 999px; background: var(--color-card); font-size: var(--fs-label); }
@@ -309,6 +310,34 @@
 .list-card__check { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 12px; background: var(--color-point); display: flex; align-items: center; justify-content: center; }
 .list-card__star { position: absolute; top: 6px; left: 9px; color: var(--color-point); font-size: var(--fs-small); }
 .decorate__save { margin-top: auto; }
+/* 다시 뽑기 (2026-12-01): 주사위로 받은 횟수만큼, 뽑은 아이템은 목록에 추가 */
+.decorate__reroll { margin: 14px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.decorate__reroll-btn { width: 100%; min-height: 44px; font-size: var(--fs-body); }
+.decorate__news { margin: 0; min-height: 1.4em; font-size: var(--fs-small); color: var(--color-text-sub); text-align: center; }
+.list-card.is-fresh { animation: appear .4s ease-out; }
+/* 특별 아이템 축하 알림 (2026-12-01): 말랑이 위에 1.6초 반짝 */
+.special-pop {
+  position: absolute; z-index: 5; top: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 20px 12px; border-radius: 22px;
+  background: var(--color-special-bg); border: 2px solid var(--color-special-border);
+  box-shadow: 0 6px 18px rgba(110, 86, 207, .25);
+  pointer-events: none; white-space: nowrap;
+  animation: special-pop 1.6s ease-out forwards;
+}
+.special-pop__title { font-family: var(--font-title); font-size: var(--fs-mood-button); color: var(--color-point); }
+.special-pop__item { display: flex; align-items: center; gap: 6px; font-size: var(--fs-label); color: var(--color-text); }
+.special-pop__item img { width: 36px; height: 36px; object-fit: contain; }
+@keyframes special-pop {
+  0% { opacity: 0; scale: .6; }
+  15% { opacity: 1; scale: 1.08; }
+  25% { scale: 1; }
+  80% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: .95; translate: 0 -8px; }
+}
+.result__reroll { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--radius-tab); background: var(--color-special-bg); border: 2px solid var(--color-special-border); text-align: center; font-size: var(--fs-body); line-height: 1.5; animation: appear .35s ease-out; }
+.result__reroll b { font-family: var(--font-title); font-weight: 400; color: var(--color-point); }
+.result__reroll span { font-size: var(--fs-small); color: var(--color-text-sub); }
 .layered.is-dress img:last-child { animation: dress .35s ease-out; }
 @keyframes dress { from { transform: scale(1.08); opacity: .4; } }
 
@@ -330,4 +359,9 @@
 @media (max-width: 360px) {
   .game-progress { gap: 4px; margin-left: 18px; }
   .game-progress__seg { width: 20px; }
+  /* 슬퍼요 결과: 말풍선 세 줄이 상단 바와 겹치지 않게 */
+  .result__sad-hero img { width: 70px; }
+  .bubble { font-size: var(--fs-small); margin-bottom: 40px; }
+  /* 결과 아이템 카드 4개가 좁은 폭에서 이름끼리 겹치지 않게 */
+  .result__items .item-card--sm { width: 66px; }
 }
