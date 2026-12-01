@@ -45,10 +45,19 @@ export default function App() {
   const [spread, setSpread] = useState(null);   /* 기분 고를 때 퍼지는 색 원 */
   const screenRef = useRef(null);
   const firstRender = useRef(true);
+  const choosing = useRef(false);    /* 기분 버튼을 두 번 눌러도 한 번만 처리 */
+  const ignorePop = useRef(false);   /* 앱이 직접 history.back()을 부를 때 생기는 popstate는 무시 */
 
+  /* 휴대폰 '뒤로 가기' 처리 (2026-12-01)
+     홈이 아닌 화면에 들어가면 브라우저 기록을 하나 쌓아 둠 → 뒤로 가기를 눌러도 사이트를 나가지 않고
+     화면 안의 [나가기]처럼 동작. 앱 안에서 홈으로 돌아오면 쌓아 둔 기록을 되돌림 */
   const go = useCallback((name) => {
     setPopup(null);
     setView(name);
+    choosing.current = false;
+    const inApp = history.state && history.state.gm === 'in';
+    if (name !== 'home' && !inApp) history.pushState({ gm: 'in' }, '');
+    if (name === 'home' && inApp) { ignorePop.current = true; history.back(); }
   }, []);
 
   /* 화면이 바뀌면 화면 자체로 초점을 옮겨 스크린리더가 새 화면을 읽게 함 (처음 홈은 제외) */
@@ -59,6 +68,8 @@ export default function App() {
   }, [view]);
 
   const chooseMood = useCallback((mood, btn) => {
+    if (choosing.current) return;
+    choosing.current = true;
     setState(emptyState(mood));
     const next = mood === 'sad' ? 'worry' : 'guide';
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(next); return; }
@@ -86,6 +97,23 @@ export default function App() {
     if (!EXIT_TEXT[view] || nothingYet) { go('home'); return; }
     setPopup({ kind: 'exit' });
   }, [view, go, state.items]);
+
+  /* 뒤로 가기를 누르면: 팝업이 떠 있으면 팝업만 닫고(계속하기), 아니면 [나가기]를 누른 것과 같게 */
+  const latest = useRef({});
+  latest.current = { view, popup, askExit };
+  useEffect(() => {
+    if (!history.state) history.replaceState({ gm: 'base' }, '');
+    const onPop = () => {
+      if (ignorePop.current) { ignorePop.current = false; return; }
+      const { view: v, popup: p, askExit: ask } = latest.current;
+      if (v === 'home') return;                 /* 홈에서는 브라우저 기본 동작(사이트 나가기) */
+      history.pushState({ gm: 'in' }, '');       /* 아직 화면 안이므로 기록을 다시 쌓음 */
+      if (p) setPopup(null);
+      else ask();
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   const ctx = useMemo(() => ({
     view, go, state, setState, sound, toggleSound, askExit, chooseMood, setPopup,

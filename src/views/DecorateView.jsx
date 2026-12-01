@@ -19,6 +19,7 @@ export default function DecorateView() {
   const [fresh, setFresh] = useState(null);   /* 방금 뽑은 아이템 (나타나는 효과) */
   const [pop, setPop] = useState(null);       /* 특별 아이템 축하 알림 { id, key } — 1.6초 뒤 사라짐 */
   const saveTimer = useRef(0);
+  const saving = useRef(false);   /* 저장을 두 번 눌러도 기록·다운로드는 한 번만 */
   const popTimer = useRef(0);
 
   useEffect(() => () => { clearTimeout(saveTimer.current); clearTimeout(popTimer.current); }, []);
@@ -60,11 +61,14 @@ export default function DecorateView() {
 
   /* 저장: PNG 다운로드 + 이 기기(localStorage)에 기록 */
   const save = (e) => {
+    if (saving.current) return;
+    saving.current = true;
     restartClass(e.currentTarget, 'is-sparkle');
     const snapshot = { ...worn };
     Records.add({ ts: Date.now(), mood, worn: snapshot });
     downloadPNG(mood, snapshot);
     saveTimer.current = setTimeout(() => {
+      saving.current = false;   /* 팝업이 버튼을 가리므로 여기서 풀어 둠 (팝업을 닫고 다시 저장할 수 있게) */
       Sound.play('save');
       setPopup({
         kind: 'custom',

@@ -302,6 +302,9 @@
   - src/css (tokens.css = docs/design-system/tokens.css, base.css, components.css, pages.css, mobile.css 1024px 이하 전용) — 내용은 그대로, main.jsx에서 불러옴 / src/assets
   - 이미지 형식: src/assets의 이미지는 모두 WebP(화질 90) — 2026-12-01 PNG에서 바꿈 (27.6MB → 1.3MB). 원본 PNG는 루트 assets 폴더에 있음. 새 이미지를 넣을 때도 WebP로 바꿔서 넣음. 저장 버튼으로 받는 파일은 그대로 PNG
   - 실행: npm run dev (개발) · npm run build (dist 폴더로 빌드) · npm run preview. 옮기기 전 코드는 git 기록(첫 커밋 dfeebd8)에 남아 있음 (legacy 폴더는 2026-12-01 삭제)
+- 휴대폰 뒤로 가기 (2026-12-01): 홈이 아닌 화면에서 뒤로 가기를 누르면 사이트를 나가지 않고 화면 안 [나가기]와 같게 동작 — 잃을 게 있으면 확인 팝업(게임은 멈춤), 없으면 홈으로. 팝업이 떠 있으면 팝업만 닫힘(계속하기). 홈에서 누르면 브라우저 기본 동작(사이트 나가기)
+- 두 번 누르기 방지 (2026-12-01): 기분 버튼·저장 버튼을 빠르게 여러 번 눌러도 한 번만 처리 (기록·PNG 다운로드 중복 방지)
+- 링크 미리보기·탭 아이콘 (2026-12-01): index.html에 설명과 og 정보(제목·설명·대표 이미지), public/og-image.png(1200×630, 로고·세 말랑이·부제), public/favicon.png·apple-touch-icon.png(웃는 말랑이)
 - 배포 방법: GitHub Pages (출처: 답변)
   - 배포 주소: https://kgl990312-svg.github.io/mini-game/ / 저장소: https://github.com/kgl990312-svg/mini-game (2026-12-01 첫 배포)
   - main 브랜치에 올리면(git push) .github/workflows/deploy.yml이 자동으로 빌드·배포
