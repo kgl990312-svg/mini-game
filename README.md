@@ -1,12 +1,11 @@
-# [프로젝트 이름]
+# 기분말랑
 
-> [한 줄 소개: 어떤 기관의 어떤 화면을, 무엇이 편해지게 개선했는지]
-> 예) 수원시 도서관 앱의 도서 검색·예약 과정을 쉽게 바꾼 모바일 중심 웹 리뉴얼
+> 미니게임으로 기분을 풀고, 획득한 아이템으로 말랑이를 꾸며 기록하는 모바일 웹사이트
 
 ## 1. 링크
 
-- **Live Demo**: https://사용자이름.github.io/저장소이름/
-- **GitHub**: https://github.com/사용자이름/저장소이름
+- **Live Demo**: https://kgl990312-svg.github.io/mini-game/
+- **GitHub**: https://github.com/kgl990312-svg/mini-game
 - **Figma 디자인**: https://www.figma.com/...
 
 ## 2. 프로젝트 정보
