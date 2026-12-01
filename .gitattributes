@@ -1,0 +1,7 @@
+# 줄바꿈을 LF로 고정 (Windows에서 파일이 괜히 바뀐 것처럼 보이지 않게)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.wav binary
+*.ttf binary
+*.zip binary
