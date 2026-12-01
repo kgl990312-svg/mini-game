@@ -295,7 +295,7 @@
   - src/game (gameController.js 구간 진행, angryGame.js, happyGame.js — 매 프레임 움직임은 React 밖에서 직접 처리) / src/lib (assets.js 이미지 경로, sound.js, records.js, download.js, mobileTouch.js 1024px 이하 전용) / src/data/data.js
   - src/css (tokens.css = docs/design-system/tokens.css, base.css, components.css, pages.css, mobile.css 1024px 이하 전용) — 내용은 그대로, main.jsx에서 불러옴 / src/assets
   - 이미지 형식: src/assets의 이미지는 모두 WebP(화질 90) — 2026-12-01 PNG에서 바꿈 (27.6MB → 1.3MB). 원본 PNG는 루트 assets 폴더에 있음. 새 이미지를 넣을 때도 WebP로 바꿔서 넣음. 저장 버튼으로 받는 파일은 그대로 PNG
-  - 실행: npm run dev (개발) · npm run build (dist 폴더로 빌드) · npm run preview. 옮기기 전 파일은 legacy 폴더에 보관
+  - 실행: npm run dev (개발) · npm run build (dist 폴더로 빌드) · npm run preview. 옮기기 전 코드는 git 기록(첫 커밋 dfeebd8)에 남아 있음 (legacy 폴더는 2026-12-01 삭제)
 - 배포 방법: GitHub Pages (출처: 답변)
 
 ## 9. 아직 정하지 않은 사항
