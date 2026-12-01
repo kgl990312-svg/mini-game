@@ -69,12 +69,14 @@ export default function WorryView() {
         </div>
       </TopBar>
       <div className="worry">
-        <p className="worry__step">{step + 1} / 4 · 답하면 {DATA.slotLabel[slot]}{eulReul(DATA.slotLabel[slot])} 받아요</p>
-        <h1 className="title title--25" ref={titleRef} tabIndex={-1} key={step}>{q.text}</h1>
-        <div className="worry__list" key={'list' + step}>
-          {q.options.map((text, i) => (
-            <button key={text} className="worry-btn" onClick={() => answer(i)}>{text}</button>
-          ))}
+        <div className="worry__main">
+          <p className="worry__step">{step + 1} / 4 · 답하면 {DATA.slotLabel[slot]}{eulReul(DATA.slotLabel[slot])} 받아요</p>
+          <h1 className="title title--25" ref={titleRef} tabIndex={-1} key={step}>{q.text}</h1>
+          <div className="worry__list" key={'list' + step}>
+            {q.options.map((text, i) => (
+              <button key={text} className="worry-btn" onClick={() => answer(i)}>{text}</button>
+            ))}
+          </div>
         </div>
         <p className="worry__counsel">혼자 힘들 땐 이야기해도 괜찮아요<br />청소년상담 1388 (문자·카톡 가능) · 정신건강 위기상담 1577-0199 (24시간)</p>
       </div>
