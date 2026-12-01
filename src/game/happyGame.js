@@ -16,7 +16,7 @@ export function createHappyGame(area, game) {
   area.innerHTML = `
     <div class="catcher" tabindex="0" role="slider" aria-label="바구니 위치. 왼쪽·오른쪽 화살표로 움직여요" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <img class="catcher__mallang" src="${mallangTrimImg('happy')}" alt="웃는 노란 말랑이" draggable="false">
-      <img class="catcher__basket" src="${asset('P02/trim/obj_basket.png')}" alt="바구니" draggable="false">
+      <img class="catcher__basket" src="${asset('P02/trim/obj_basket.webp')}" alt="바구니" draggable="false">
     </div>
     <p class="game__hint">바구니를 좌우로 끌어요</p>
     <div class="happy-target" aria-hidden="true"><span>받을 것</span><img alt=""></div>`;

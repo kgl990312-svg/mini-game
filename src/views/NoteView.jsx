@@ -74,7 +74,7 @@ export default function NoteView() {
           onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
         >
-          <img src={asset('P02/trim/obj_note.png')} alt="" width="170" draggable="false" />
+          <img src={asset('P02/trim/obj_note.webp')} alt="" width="170" draggable="false" />
         </button>
         <div className="note__hint">위로 밀어주세요</div>
       </div>

@@ -38,7 +38,7 @@ export default function GuideView() {
         <div className="guide__art">
           {obj}
           <span className="guide__ring" aria-hidden="true" />
-          <img className="guide__finger" src={asset('P02/guide_finger.png')} alt="" aria-hidden="true" width="80" height="110" />
+          <img className="guide__finger" src={asset('P02/guide_finger.webp')} alt="" aria-hidden="true" width="80" height="110" />
         </div>
         <div className="guide__count" ref={countRef} aria-live="assertive">{n}</div>
         <p className="guide__soon">곧 시작해요</p>

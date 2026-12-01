@@ -9,7 +9,7 @@ import TopBar from '../components/TopBar.jsx';
 import ItemCard from '../components/ItemCard.jsx';
 
 /* 주사위: 0은 굴리기 전(눈 없음), 1~3은 나온 수 */
-const diceImg = (n) => asset(`P02/dice_${n}.png`);
+const diceImg = (n) => asset(`P02/dice_${n}.webp`);
 [0, 1, 2, 3].forEach((n) => { new Image().src = diceImg(n); });
 
 export default function ResultView() {
@@ -28,7 +28,7 @@ function GameResult() {
   return (
     <div className="result">
       <div className="result__hero">
-        <img className="result__burst" src={asset(`P02/result_burst_${mood}.png`)} alt="" aria-hidden="true" />
+        <img className="result__burst" src={asset(`P02/result_burst_${mood}.webp`)} alt="" aria-hidden="true" />
         <img className="result__mallang" src={mallangTrimImg(mood)} alt={`${DATA.moods[mood].label} 말랑이`} />
       </div>
       <h1 className="title title--26 result__title">{DATA.moods[mood].result}</h1>

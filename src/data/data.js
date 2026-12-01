@@ -58,7 +58,7 @@ export const HAPPY_OBJ = {
   confetti: { name: '색종이', obj: '색종이를' },
   candy: { name: '별사탕', obj: '별사탕을' }
 };
-export const happyObjImg = (kind) => asset(`P02/trim/obj_happy_${kind}.png`);
+export const happyObjImg = (kind) => asset(`P02/trim/obj_happy_${kind}.webp`);
 
 /* item id: "angry_top_1" → 파일, 이름 */
 export const Item = {
@@ -68,12 +68,12 @@ export const Item = {
   },
   slot(id) { return id.split('_')[1]; },
   isSpecial(id) { return id.startsWith('special_'); },
-  full(id) { return asset(`common/items/item_${id}.png`); },
-  icon(id) { return asset(`common/items-icon/item_${id}.png`); }
+  full(id) { return asset(`common/items/item_${id}.webp`); },
+  icon(id) { return asset(`common/items-icon/item_${id}.webp`); }
 };
 
-export const mallangImg = (mood) => asset(`common/mallang/mallang_${mood}.png`);
-export const mallangTrimImg = (mood) => asset(`common/mallang-trim/mallang_${mood}.png`);
+export const mallangImg = (mood) => asset(`common/mallang/mallang_${mood}.webp`);
+export const mallangTrimImg = (mood) => asset(`common/mallang-trim/mallang_${mood}.webp`);
 
 /* 감정 아이템: 칸마다 3개 중 무작위 1개 */
 export function randomItem(mood, slot) {
