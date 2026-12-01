@@ -23,12 +23,13 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 3
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px var(--space-side-max);
+  padding: 24px var(--space-side-max);
 }
 .screen {
   position: relative;
   width: var(--screen-width);
-  height: var(--screen-height);
+  /* 노트북처럼 세로가 짧은 브라우저에서 틀이 잘리지 않게: 브라우저 높이에 맞춰 줄이되 폰과 같은 640px 아래로는 안 줄임 */
+  height: clamp(640px, calc(100dvh - 48px), var(--screen-height));
   background: var(--color-bg);
   border-radius: var(--radius-desktop-frame);
   box-shadow: var(--shadow-frame);

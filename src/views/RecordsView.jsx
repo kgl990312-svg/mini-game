@@ -1,5 +1,5 @@
-/* P04 ④ 기분 기록 — 이 기기에만 저장된 기록을 날짜별로 보여 줌 */
-import { Fragment, useMemo } from 'react';
+/* P04 ④ 기분 기록 — 이 기기에만 저장된 기록을 날짜별로 보여 줌. "기분 정리하기"로 기록을 하나씩 지울 수 있음 */
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { Records } from '../lib/records.js';
 import { DATA, mallangTrimImg } from '../data/data.js';
@@ -8,6 +8,8 @@ import TopBar from '../components/TopBar.jsx';
 import LayeredMallang from '../components/LayeredMallang.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
+const LEAVE_MS = 250;   /* 카드가 사라지는 시간 (CSS record-leave와 맞춤) */
+const UNDO_MS = 4000;   /* 되돌리기 알림이 떠 있는 시간 */
 
 /* 날짜별 목록: 최신 날짜가 위, 같은 날짜 안에서는 시간순 */
 function groupByDay(list) {
@@ -28,7 +30,38 @@ function timeLabel(d) {
 
 export default function RecordsView() {
   const { go } = useApp();
-  const days = useMemo(() => groupByDay(Records.all()), []);
+  const [list, setList] = useState(() => Records.all());
+  const [tidying, setTidying] = useState(false);     /* 정리 모드: 카드마다 ✕ 버튼이 보임 */
+  const [leaving, setLeaving] = useState(null);      /* 사라지는 중인 카드의 ts */
+  const [undo, setUndo] = useState(null);            /* 방금 정리한 기록 (되돌리기용) */
+  const undoTimer = useRef(0);
+  const days = useMemo(() => groupByDay(list), [list]);
+
+  useEffect(() => () => clearTimeout(undoTimer.current), []);
+
+  /* 기록이 다 없어지면 정리 모드도 끝냄 */
+  useEffect(() => { if (list.length === 0) setTidying(false); }, [list.length]);
+
+  const tidy = (rec) => {
+    if (leaving) return;
+    setLeaving(rec.ts);
+    setTimeout(() => {
+      Records.remove(rec.ts);
+      setList(Records.all());
+      setLeaving(null);
+      setUndo(rec);
+      clearTimeout(undoTimer.current);
+      undoTimer.current = setTimeout(() => setUndo(null), UNDO_MS);
+    }, LEAVE_MS);
+  };
+
+  const restore = () => {
+    if (!undo) return;
+    clearTimeout(undoTimer.current);
+    Records.add(undo);
+    setList(Records.all());
+    setUndo(null);
+  };
 
   return (
     <View name="records" tone="cream" label="기분 기록">
@@ -46,8 +79,17 @@ export default function RecordsView() {
           </div>
         ) : (
           <>
-            <div className="records__scroll">
+            <div className="records__head">
               <p className="records__note">이 기기에만 저장돼요</p>
+              <button
+                className={'records__tidy' + (tidying ? ' is-on' : '')}
+                aria-pressed={tidying}
+                onClick={() => setTidying((t) => !t)}
+              >
+                {tidying ? '다 했어요' : '기분 정리하기'}
+              </button>
+            </div>
+            <div className="records__scroll">
               {days.map(({ key, records }) => {
                 const [, m, d] = key.split('-').map(Number);
                 return (
@@ -57,7 +99,16 @@ export default function RecordsView() {
                       {records.map((r) => {
                         const label = DATA.moods[r.mood].label, date = new Date(r.ts);
                         return (
-                          <div key={r.ts} className="record">
+                          <div key={r.ts} className={'record' + (leaving === r.ts ? ' is-leaving' : '')}>
+                            {tidying && (
+                              <button
+                                className="record__remove"
+                                aria-label={`${m}월 ${d}일 ${timeLabel(date)} ${label} 기록 정리하기`}
+                                onClick={() => tidy(r)}
+                              >
+                                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
+                              </button>
+                            )}
                             <LayeredMallang mood={r.mood} worn={r.worn} width={100} alt={`${label} 날 꾸민 말랑이`} />
                             <span className={`chip chip--${r.mood}`}>{label}</span>
                             <time className="record__time" dateTime={date.toISOString()}>{timeLabel(date)}</time>
@@ -71,6 +122,14 @@ export default function RecordsView() {
             </div>
             <button className="btn btn--secondary records__home" onClick={() => go('home')}>처음으로</button>
           </>
+        )}
+      </div>
+      <div className="records__toast-area" role="status" aria-live="polite">
+        {undo && (
+          <div className="records__toast">
+            <span>기분 하나를 정리했어요</span>
+            <button className="records__undo" onClick={restore}>되돌리기</button>
+          </div>
         )}
       </div>
     </View>
