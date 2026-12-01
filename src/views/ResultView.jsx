@@ -24,12 +24,20 @@ export default function ResultView() {
   const timers = useRef({ spin: 0, done: 0 });
   const boxRef = useRef(null);
   const okRef = useRef(null);
+  const stageRef = useRef(null);
   const goRef = useRef(null);
 
   useEffect(() => () => { clearInterval(timers.current.spin); clearTimeout(timers.current.done); }, []);
 
-  /* 주사위가 멈추면 [확인] 버튼으로 초점 */
-  useEffect(() => { if (phase === 'landed') okRef.current?.focus(); }, [phase]);
+  /* 주사위 화면이 떠 있는 동안 뒤쪽 화면은 누르거나 Tab으로 갈 수 없게 (inert)
+     굴러가는 동안엔 주사위 화면에, 멈추면 [확인] 버튼에 초점 */
+  useEffect(() => {
+    const open = phase === 'rolling' || phase === 'landed';
+    const box = boxRef.current;
+    [box, box?.parentElement.querySelector('.topbar')].forEach((el) => { if (el) el.inert = open; });
+    if (phase === 'rolling') stageRef.current?.focus();
+    if (phase === 'landed') okRef.current?.focus();
+  }, [phase]);
 
   /* 확인을 누르면: 작은 화면에선 특별 아이템과 꾸미기 버튼이 보이게 아래로 스크롤, 초점은 꾸미기 버튼으로 */
   useEffect(() => {
@@ -92,7 +100,7 @@ export default function ResultView() {
 
       {/* 주사위 굴리기 화면: 뒤가 어둡게 흐려지고 가운데 큰 주사위 */}
       {(phase === 'rolling' || phase === 'landed') && (
-        <div className="dice-stage" role="dialog" aria-modal="true" aria-label="주사위 굴리기">
+        <div className="dice-stage" role="dialog" aria-modal="true" aria-label="주사위 굴리기" tabIndex={-1} ref={stageRef}>
           <div className={'dice-stage__dice' + (phase === 'rolling' ? ' is-rolling' : ' is-landed')}>
             <img src={diceImg(face)} alt="" />
           </div>

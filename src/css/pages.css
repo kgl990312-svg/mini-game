@@ -137,12 +137,12 @@
   animation: combo 1.5s ease-out forwards;
 }
 .target-banner img { width: 80px; height: 80px; object-fit: contain; }
-.target-banner b { font-weight: 400; color: var(--color-happy-button-border); }
+.target-banner b { font-weight: 400; color: #8F7026; }   /* 흰 바탕 대비 4.65:1 (접근성 기준 4.5) */
 /* 슬퍼요 질문 4개 (2026-12-01): 진행 표시·몇 번째 질문인지 */
 .view[data-view="worry"] .topbar { position: relative; }
 .game-progress[data-mood="sad"] .game-progress__seg { border-color: var(--color-sad-button-border); }
 .game-progress[data-mood="sad"] .game-progress__fill { background: var(--color-sad-chip-border); transition: width .3s ease-out; }
-.worry__step { margin: 0 0 8px; text-align: center; font-size: var(--fs-small); color: var(--color-sad-button-border); }
+.worry__step { margin: 0 0 8px; text-align: center; font-size: var(--fs-small); color: #487190; }   /* 바탕 대비 4.66:1 (접근성 기준 4.5) */
 .worry .title:focus { outline: none; }
 .worry .title, .worry__list { animation: appear .3s ease-out; }
 
@@ -170,6 +170,7 @@
 .catcher img { position: absolute; }
 .catcher__mallang { left: 10px; top: 0; width: 130px; }
 .catcher__basket { left: 22px; top: 118px; width: 106px; }
+.catcher:focus-visible { border-radius: 20px; }
 .catcher.is-excited .catcher__mallang { animation: bounce .4s ease-out infinite alternate; }
 @keyframes bounce { to { transform: translateY(-8px); } }
 .fall { position: absolute; pointer-events: none; }
@@ -241,7 +242,7 @@
 .dice-stage {
   position: absolute; inset: 0; z-index: 20;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  background: rgba(40, 28, 32, .55);
+  background: rgba(30, 20, 24, .75);   /* 흰 글자 대비 8:1 이상 */
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   animation: dice-stage-in .25s ease-out;
 }
@@ -261,6 +262,8 @@
 .dice-stage__text { margin: 0; min-height: 52px; text-align: center; color: #FFFFFF; font-size: var(--fs-body); line-height: 1.5; text-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
 .dice-stage__text b { font-family: var(--font-title); font-weight: 400; font-size: var(--fs-title-26); }
 .dice-stage__ok { width: 200px; animation: appear .3s ease-out; }
+.dice-stage:focus { outline: none; }
+.dice-stage__ok:focus-visible { outline-color: #FFFFFF; }   /* 어두운 막 위에서도 초점 테두리가 보이게 */
 @media (prefers-reduced-motion: reduce) { .dice-stage__dice.is-rolling { animation: none; } }
 
 /* ── P03 꾸미기 ── */
@@ -320,3 +323,9 @@
 .empty__mallangs { margin-top: 120px; display: flex; align-items: flex-end; gap: 6px; }
 .empty__text { margin: 32px 0 0; text-align: center; font-family: var(--font-title); font-size: var(--fs-popup); line-height: 1.5; }
 .empty .btn { margin-top: auto; }
+
+/* 좁은 폰(360px 이하): 상단 진행 표시를 줄여 나가기 버튼과 겹치지 않게 (접근성 점검 2026-12-01) */
+@media (max-width: 360px) {
+  .game-progress { gap: 4px; margin-left: 18px; }
+  .game-progress__seg { width: 20px; }
+}
