@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 화나요</title>
+<!-- 정답 화면 (디자인 캔버스에서 변환). 이미지는 docs/html/images의 참고용 이미지. 구현에는 src/assets를 사용 -->
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#6E56CF}a:hover{color:#5A44B3}
+button:focus-visible{outline:3px solid #6E56CF;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFEDEA; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'Gowun Dodum', sans-serif; color: #3D2C29">
+<header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; flex-shrink: 0"><button style="height: 40px; padding: 0 14px 0 8px; border-radius: 20px; border: 0; background: rgba(255,255,255,.7); display: flex; align-items: center; gap: 2px; cursor: pointer; font-family: 'Jua', sans-serif; font-size: 15px; color: #3D2C29"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>나가기</button><button aria-label="소리 켜기 (지금 꺼짐)" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #7A6660"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg></button></header>
+<div style="position: relative; flex: 1">
+<img src="images/obj_angry_cloud.png" alt="" style="position: absolute; left: 40px; top: 40px; width: 110px; opacity: 1"><img src="images/obj_angry_drop.png" alt="" style="position: absolute; left: 250px; top: 70px; width: 80px; opacity: 1"><img src="images/obj_angry_cloud.png" alt="" style="position: absolute; left: 150px; top: 210px; width: 130px; opacity: 1"><img src="images/obj_angry_drop.png" alt="" style="position: absolute; left: 40px; top: 330px; width: 74px; opacity: 0.35"><img src="images/obj_angry_cloud.png" alt="" style="position: absolute; left: 230px; top: 380px; width: 104px; opacity: 1"><img src="images/obj_angry_drop.png" alt="" style="position: absolute; left: 120px; top: 500px; width: 86px; opacity: 1"><img src="images/obj_angry_cloud.png" alt="" style="position: absolute; left: 260px; top: 560px; width: 96px; opacity: 1">
+<span aria-hidden="true" style="position: absolute; left: 22px; top: 312px; width: 110px; height: 110px; border-radius: 50%; border: 4px dashed rgba(233,137,127,.7)"></span>
+<div style="position: absolute; left: 150px; top: 300px; padding: 6px 14px; border-radius: 16px; background: #E9897F; color: #3D2C29; font-family: 'Jua', sans-serif; font-size: 20px; transform: rotate(-6deg)">콤보 5!</div>
+<div style="position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); width: 300px; box-sizing: border-box; padding: 14px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 10px 30px -10px rgba(61,44,41,.35); display: flex; align-items: center; gap: 14px">
+<img src="images/i_angry_top_1.png" alt="산들바람 티셔츠" style="width: 64px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Jua', sans-serif; font-size: 21px">상의 획득!</span><span style="font-size: 14px; color: #6E56CF">+ 특별 아이템</span></div>
+</div>
+</div>
+</div>
+</body>
+</html>

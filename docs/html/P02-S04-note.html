@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쪽지 날려 보내기 슬퍼요</title>
+<!-- 정답 화면 (디자인 캔버스에서 변환). 이미지는 docs/html/images의 참고용 이미지. 구현에는 src/assets를 사용 -->
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#6E56CF}a:hover{color:#5A44B3}
+button:focus-visible{outline:3px solid #6E56CF;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #E9F4FD; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'Gowun Dodum', sans-serif; color: #3D2C29">
+<header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; flex-shrink: 0"><button style="height: 40px; padding: 0 14px 0 8px; border-radius: 20px; border: 0; background: rgba(255,255,255,.7); display: flex; align-items: center; gap: 2px; cursor: pointer; font-family: 'Jua', sans-serif; font-size: 15px; color: #3D2C29"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>나가기</button><button aria-label="소리 켜기 (지금 꺼짐)" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #7A6660"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg></button></header>
+<div style="flex: 1; position: relative; display: flex; flex-direction: column; align-items: center">
+<svg aria-hidden="true" width="60" height="230" viewBox="0 0 60 230" style="position: absolute; top: 40px"><path d="M30 225V20" stroke="#9CC9EA" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"></path><path d="M14 34 30 16l16 18" stroke="#6EAEDD" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<img src="images/obj_note.png" alt="고민 쪽지" style="position: absolute; top: 290px; width: 170px; transform: rotate(-6deg)">
+<div style="position: absolute; bottom: 72px; padding: 12px 22px; border-radius: 22px; background: #FFFFFF; font-family: 'Jua', sans-serif; font-size: 20px; box-shadow: 0 8px 20px -10px rgba(61,44,41,.3)">위로 밀어주세요</div>
+</div>
+</div>
+</body>
+</html>

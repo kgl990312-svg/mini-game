@@ -1,0 +1,84 @@
+/* P02-S02 게임 진행 (화나요·좋아요 공통): 구간 4개 × 10초, 구간마다 아이템 1개
+   React 화면(GameView)이 게임 영역·진행 표시 요소를 넘겨 주고, 매 프레임 움직임은 여기서 직접 처리 */
+import { DATA, Item, randomItem, randomSpecials } from '../data/data.js';
+import { Sound } from '../lib/sound.js';
+import { createAngryGame } from './angryGame.js';
+import { createHappyGame } from './happyGame.js';
+
+export function createGame({ mood, area, fills, progressEl, onFinish }) {
+  const g = {
+    paused: false, inBreak: false, stopped: false, count: 0,
+    segment: 0, counts: [], specialSegments: 0, items: {},
+    t: 0, last: 0, raf: 0, breakTimer: 0, pendingBreak: null
+  };
+  area.innerHTML = '';
+  const impl = mood === 'angry' ? createAngryGame(area, g) : createHappyGame(area, g);
+
+  /* 진행 표시: 상단 바 가운데 칸 4개 (상의·하의·신발·액세서리), 지금 구간은 시간만큼 차오름 */
+  function setProgress(ratio) {
+    fills.forEach((f, i) => { f.style.width = (i < g.segment ? 100 : i === g.segment ? Math.round(ratio * 100) : 0) + '%'; });
+    const done = Math.min(g.segment, 4);
+    progressEl.setAttribute('aria-label', done < 4 ? `아이템 4개 중 ${done}개 받음, 지금 ${DATA.slotLabel[DATA.slots[done]]} 모으는 중` : '아이템 4개 모두 받음');
+  }
+
+  function startSegment() {
+    g.t = 0; g.count = 0; g.inBreak = false;
+    impl.startSegment(DATA.slots[g.segment]);
+    g.last = performance.now();
+    cancelAnimationFrame(g.raf);
+    g.raf = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    if (g.stopped) return;
+    const dt = Math.min(0.05, (now - g.last) / 1000); g.last = now;
+    if (!g.paused && !g.inBreak) {
+      g.t += dt;
+      const len = DATA.game.segmentSeconds;
+      impl.update(dt, Math.min(1, g.t / len));
+      fills[g.segment].style.width = Math.min(100, g.t / len * 100) + '%';
+      if (g.t >= len) endSegment();
+    }
+    g.raf = requestAnimationFrame(tick);
+  }
+
+  function endSegment() {
+    g.inBreak = true;
+    impl.finishSegment();
+    const slot = DATA.slots[g.segment];
+    const id = randomItem(mood, slot);
+    g.items[slot] = id;
+    const beat = g.segment > 0 && g.count >= g.counts[g.segment - 1];   /* 앞 구간과 같거나 많으면 특별 아이템 +1 (2026-11-30 결정) */
+    if (beat) g.specialSegments += 1;
+    g.counts.push(g.count);
+    const toast = document.createElement('div');
+    toast.className = 'toast'; toast.setAttribute('role', 'status');
+    toast.innerHTML = `<img src="${Item.icon(id)}" alt=""><div class="toast__text"><span class="toast__title">${DATA.slotLabel[slot]} 획득!</span>${beat ? '<span class="toast__special">+ 특별 아이템</span>' : ''}</div>`;
+    area.appendChild(toast);
+    Sound.play('get');
+    g.breakTimer = setTimeout(() => afterBreak(toast), 1400);
+  }
+
+  function afterBreak(toast) {
+    if (g.paused) { g.pendingBreak = toast; return; }
+    toast.remove();
+    g.segment += 1;
+    setProgress(0);
+    if (g.segment < 4) startSegment();
+    else { stop(); onFinish({ items: g.items, specials: randomSpecials(g.specialSegments) }); }
+  }
+
+  function stop() { g.stopped = true; cancelAnimationFrame(g.raf); clearTimeout(g.breakTimer); g.pendingBreak = null; }
+
+  setProgress(0);
+  startSegment();
+
+  return {
+    pause() { g.paused = true; },
+    resume() {
+      g.paused = false; g.last = performance.now();
+      if (g.pendingBreak) { const t = g.pendingBreak; g.pendingBreak = null; afterBreak(t); }
+    },
+    stop
+  };
+}

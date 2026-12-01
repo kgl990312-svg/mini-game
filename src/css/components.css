@@ -1,0 +1,152 @@
+/* 공통 컴포넌트 */
+
+/* 상단 바 */
+.topbar {
+  height: var(--topbar-height);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 16px;
+}
+.topbar--end { justify-content: flex-end; padding: 0 16px; }
+.btn-exit {
+  min-height: var(--exit-button-height);
+  padding: 0 14px 0 8px;
+  border-radius: var(--radius-exit);
+  border: 0;
+  background: var(--exit-bg);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: var(--fs-label);
+  color: var(--color-text);
+}
+.btn-sound {
+  width: var(--sound-button-size);
+  height: var(--sound-button-size);
+  border-radius: 22px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-sub);
+  transition: background .15s;
+}
+.btn-sound:hover { background: var(--color-hover-bg); }
+.btn-sound.is-pop svg { animation: pop .3s ease-out; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+
+/* 버튼 */
+.btn {
+  width: 100%;
+  min-height: var(--button-height);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-title);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+.btn--primary {
+  border: 0;
+  background: var(--color-point);
+  color: #FFFFFF;
+  font-size: var(--fs-primary-button);
+  box-shadow: var(--shadow-primary);
+  transition: transform .15s;
+}
+.btn--primary:hover { background: var(--color-point-hover); }
+.btn--primary:active { transform: translateY(1px) scale(.98); }
+.btn--primary:disabled { background: var(--color-disabled-border); color: var(--color-disabled-text); box-shadow: none; cursor: default; }
+.btn--secondary {
+  border: 2px solid var(--color-text);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: var(--fs-secondary-button);
+  transition: background .15s;
+}
+.btn--secondary:hover, .btn--secondary:active { background: var(--color-hover-bg); }
+.btn--secondary:disabled { border-color: var(--color-disabled-border); color: var(--color-disabled-text); background: var(--color-card); cursor: default; }
+.btn--popup { min-height: var(--popup-button-height); }
+.btn.is-sparkle { animation: sparkle .5s ease-out; }
+@keyframes sparkle { 0% { box-shadow: 0 0 0 0 var(--ring-guide); } 100% { box-shadow: 0 0 0 18px transparent; } }
+
+/* 아이템 칸 (결과) */
+.item-card { position: relative; width: 78px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.item-card--sm { width: 74px; }
+.item-card__box {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-item);
+  background: var(--color-card);
+  border: 1.5px solid var(--color-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item-card__box img { max-width: 70%; max-height: 62%; object-fit: contain; }
+.item-card--special .item-card__box { background: var(--color-special-bg); border: 2px solid var(--color-special-border); }
+.item-card__star { position: absolute; top: 6px; right: 8px; color: var(--color-point); font-size: var(--fs-small); }
+.item-card__slot { font-size: var(--fs-small); color: var(--color-text-sub); }
+.item-card__name { font-size: var(--fs-small); line-height: 1.25; text-align: center; color: var(--color-text); }
+.item-card.is-appear { animation: appear .35s ease-out backwards; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+
+/* 겹쳐 그린 말랑이 */
+.layered { position: relative; overflow: hidden; flex-shrink: 0; }
+.layered img { position: absolute; top: 0; max-width: none; }
+
+/* 기분 표시 칩 */
+.chip { padding: 3px 10px; border-radius: 12px; font-size: var(--fs-small); border: 1.5px solid; }
+.chip--angry { background: var(--color-angry); border-color: var(--color-angry-chip-border); }
+.chip--happy { background: var(--color-happy); border-color: var(--color-happy-chip-border); }
+.chip--sad { background: var(--color-sad); border-color: var(--color-sad-chip-border); }
+
+/* 팝업 */
+.popup {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-popup-side);
+}
+.popup__card {
+  width: 100%;
+  padding: 28px 22px 22px;
+  border-radius: var(--radius-popup);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: appear .2s ease-out;
+}
+.popup__text { margin: 0; text-align: center; font-family: var(--font-title); font-size: var(--fs-popup); line-height: 1.45; }
+.popup__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-gap); }
+.popup__card--saved { padding: 26px 22px 22px; align-items: center; gap: 14px; }
+.popup__saved-title { margin: 0; font-family: var(--font-title); font-size: var(--fs-title-min); }
+.popup__stack { width: 100%; display: flex; flex-direction: column; gap: var(--space-gap); margin-top: 6px; }
+
+/* 기분 색이 화면에 퍼지는 전환 */
+.spread {
+  position: absolute;
+  z-index: 30;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  animation: spread .45s ease-in forwards;
+}
+@keyframes spread { to { transform: scale(50); } }
+
+/* 팝업 문구: 좁은 화면에서 줄이 넘어가면 줄 길이를 고르게 나눔 (2026-11-30 결정). 보통 화면은 한 줄이라 변화 없음 */
+.popup__text { text-wrap: balance; }

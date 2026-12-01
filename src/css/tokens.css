@@ -1,0 +1,114 @@
+/* 기분말랑 디자인 토큰 — docs/06-site-design.md 값만 옮김. 새 값 추가 금지
+   글자 크기는 rem (16px = 1rem), 괄호 안은 px 값 */
+:root {
+  /* 바탕 */
+  --color-bg: #FFF9F2;
+  --color-bg-angry: #FFEDEA;
+  --color-bg-happy: #FFF6D6;
+  --color-bg-sad: #E9F4FD;
+  --color-bg-desktop: #F3EEF8;
+  --color-bg-desktop-dot: #E4DAF1;
+
+  /* 글자 */
+  --color-text: #3D2C29;
+  --color-text-sub: #7A6660;
+  --color-text-counsel: #6B5B55;   /* 상담 안내 */
+  --color-text-records: #5B4A9E;   /* 기록 안내 (바탕 --color-bg-desktop) */
+
+  /* 포인트 (로고 심볼, 핵심 행동 버튼, 팝업 주요 버튼, 특별 아이템 표시, 선택 테두리·체크, 키보드 선택 표시에만) */
+  --color-point: #6E56CF;
+  --color-point-hover: #5A44B3;
+
+  /* 특별 아이템 칸 */
+  --color-special-bg: #F5F1FF;
+  --color-special-border: #B9A8F0;
+
+  /* 기분 색 */
+  --color-angry: #FFE1DD;
+  --color-angry-button-border: #BA6D65;
+  --color-angry-chip-border: #E9897F;
+  --color-angry-face: #F07A6E;
+  --color-happy: #FFF1BF;
+  --color-happy-button-border: #A7832D;
+  --color-happy-chip-border: #E2B23E;
+  --color-happy-face: #F6CD52;
+  --color-happy-face-mouth: #F08C7E;
+  --color-sad: #DCEFFC;
+  --color-sad-button-border: #588BB0;
+  --color-sad-chip-border: #6EAEDD;
+  --color-sad-face: #86C2EC;
+
+  /* 카드·테두리·기타 */
+  --color-card: #FFFFFF;
+  --color-card-border: #EADFD2;          /* 누를 수 없는 카드 */
+  --color-control-border: #958E86;       /* 누를 수 있는 칸 (칸 버튼, 꾸미기 아이템 목록) */
+  --color-worry-border: #5A8EB5;         /* 고민 버튼 */
+  --color-decorate-circle: #FFE9E5;      /* 꾸미기 말랑이 뒤 원 */
+  --color-hover-bg: #F6EFE6;             /* 보조 버튼·소리 버튼에 마우스를 올렸을 때 */
+  --color-mallang-shadow: #F1E6D8;       /* 홈 말랑이 발밑 그림자 */
+  --color-note-dash: #9CC9EA;            /* 쪽지 안내 점선 */
+  --color-disabled-border: #CFC4BB;
+  --color-disabled-text: #8F7F78;
+
+  /* 그림자·투명도 */
+  --overlay: rgba(61,44,41,.45);
+  --exit-bg: rgba(255,255,255,.7);
+  --shadow-primary: 0 6px 0 -2px rgba(61,44,41,.16);
+  --shadow-mood: 0 6px 0 -2px rgba(61,44,41,.10);
+  --shadow-mood-hover: 0 10px 0 -2px rgba(61,44,41,.12);
+  --shadow-toast: 0 10px 30px -10px rgba(61,44,41,.35);
+  --shadow-bubble: 0 6px 16px -8px rgba(61,44,41,.3);
+  --shadow-pill: 0 8px 20px -10px rgba(61,44,41,.3);
+  --shadow-frame: 0 24px 60px -24px rgba(61,44,41,.28), 0 0 0 1px rgba(61,44,41,.06);
+  --ring-guide: rgba(110,86,207,.45);
+  --ring-popped: rgba(233,137,127,.7);
+
+  /* 글꼴 */
+  --font-title: 'Jua', sans-serif;        /* 제목·버튼 */
+  --font-body: 'Gowun Dodum', sans-serif; /* 본문 */
+
+  /* 글자 크기 */
+  --fs-logo: 2.75rem;          /* 44 */
+  --fs-countdown: 4rem;        /* 64 */
+  --fs-title-max: 1.75rem;     /* 28 */
+  --fs-title-26: 1.625rem;     /* 26 */
+  --fs-title-25: 1.5625rem;    /* 25 */
+  --fs-title-min: 1.5rem;      /* 24 */
+  --fs-popup: 1.3125rem;       /* 21 */
+  --fs-mood-button: 1.25rem;   /* 20 */
+  --fs-primary-button: 1.1875rem; /* 19 */
+  --fs-secondary-button: 1.125rem; /* 18 */
+  --fs-body: 1rem;             /* 16 */
+  --fs-label: 0.9375rem;       /* 15 */
+  --fs-small: 0.875rem;        /* 14, 최소. 13 이하 쓰지 않음 */
+
+  /* 여백 */
+  --space-side-min: 20px;
+  --space-side-max: 24px;
+  --space-section-min: 28px;
+  --space-section-max: 36px;
+  --space-gap: 10px;
+  --space-bottom: 24px;
+  --space-popup-side: 24px;
+  --topbar-height: 64px;
+  --screen-width: 390px;
+  --screen-height: 844px;
+
+  /* 크기·모서리 */
+  --button-height: 56px;
+  --popup-button-height: 52px;
+  --worry-button-height: 50px;
+  --tab-height: 44px;
+  --exit-button-height: 40px;
+  --sound-button-size: 44px;
+  --radius-pill: 28px;
+  --radius-worry: 25px;
+  --radius-mood: 24px;
+  --radius-tab: 22px;
+  --radius-item: 20px;
+  --radius-list-card: 22px;
+  --radius-record: 22px;
+  --radius-popup: 28px;
+  --radius-exit: 20px;
+  --radius-desktop-frame: 36px;
+}

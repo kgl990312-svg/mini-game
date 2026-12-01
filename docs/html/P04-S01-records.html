@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기분 기록 목록</title>
+<!-- 정답 화면 (디자인 캔버스에서 변환). 이미지는 docs/html/images의 참고용 이미지. 구현에는 src/assets를 사용 -->
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#6E56CF}a:hover{color:#5A44B3}
+button:focus-visible{outline:3px solid #6E56CF;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF9F2; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'Gowun Dodum', sans-serif; color: #3D2C29">
+<header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; flex-shrink: 0"><span></span><button aria-label="소리 켜기 (지금 꺼짐)" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #7A6660"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg></button></header>
+<div style="flex: 1; display: flex; flex-direction: column; padding: 0 20px 24px">
+<p style="margin: 0; align-self: center; padding: 6px 14px; border-radius: 16px; background: #F3EEF8; font-size: 14px; color: #5B4A9E">이 기기에만 저장돼요</p>
+<p style="margin: 18px 0 10px; font-family: 'Jua', sans-serif; font-size: 18px">11월 30일</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="height: 168px; border-radius: 22px; background: #FFFFFF; border: 1.5px solid #EADFD2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><img src="images/dressed_angry.png" alt="화나요 날 꾸민 말랑이" style="height: 112px"><span style="padding: 3px 10px; border-radius: 12px; background: #FFE1DD; border: 1.5px solid #E9897F; font-size: 14px">화나요</span></div><div style="height: 168px; border-radius: 22px; background: #FFFFFF; border: 1.5px solid #EADFD2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><img src="images/dressed_sad.png" alt="슬퍼요 날 꾸민 말랑이" style="height: 112px"><span style="padding: 3px 10px; border-radius: 12px; background: #DCEFFC; border: 1.5px solid #6EAEDD; font-size: 14px">슬퍼요</span></div></div>
+<p style="margin: 18px 0 10px; font-family: 'Jua', sans-serif; font-size: 18px">11월 28일</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="height: 168px; border-radius: 22px; background: #FFFFFF; border: 1.5px solid #EADFD2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><img src="images/dressed_happy.png" alt="좋아요 날 꾸민 말랑이" style="height: 112px"><span style="padding: 3px 10px; border-radius: 12px; background: #FFF1BF; border: 1.5px solid #E2B23E; font-size: 14px">좋아요</span></div></div>
+<button style="height: 56px; border-radius: 28px; border: 2px solid #3D2C29; background: #FFFFFF; color: #3D2C29; font-family: 'Jua', sans-serif; font-size: 18px; cursor: pointer; width: 100%; margin-top: auto">처음으로</button>
+</div>
+</div>
+</body>
+</html>

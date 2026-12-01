@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 좋아요</title>
+<!-- 정답 화면 (디자인 캔버스에서 변환). 이미지는 docs/html/images의 참고용 이미지. 구현에는 src/assets를 사용 -->
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#6E56CF}a:hover{color:#5A44B3}
+button:focus-visible{outline:3px solid #6E56CF;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF6D6; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'Gowun Dodum', sans-serif; color: #3D2C29">
+<header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; flex-shrink: 0"><button style="height: 40px; padding: 0 14px 0 8px; border-radius: 20px; border: 0; background: rgba(255,255,255,.7); display: flex; align-items: center; gap: 2px; cursor: pointer; font-family: 'Jua', sans-serif; font-size: 15px; color: #3D2C29"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>나가기</button><button aria-label="소리 켜기 (지금 꺼짐)" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #7A6660"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg></button></header>
+<div style="position: relative; flex: 1">
+<img src="images/obj_happy_sparkle.png" alt="" style="position: absolute; left: 50px; top: 40px; width: 60px"><img src="images/obj_happy_confetti.png" alt="" style="position: absolute; left: 230px; top: 90px; width: 70px"><img src="images/obj_happy_candy.png" alt="" style="position: absolute; left: 140px; top: 200px; width: 56px"><img src="images/obj_happy_sparkle.png" alt="" style="position: absolute; left: 290px; top: 250px; width: 48px"><img src="images/obj_happy_confetti.png" alt="" style="position: absolute; left: 60px; top: 330px; width: 64px"><img src="images/obj_happy_candy.png" alt="" style="position: absolute; left: 250px; top: 420px; width: 52px">
+<div style="position: absolute; left: 118px; bottom: 30px; width: 150px; height: 230px">
+<img src="images/mallang_happy.png" alt="웃는 노란 말랑이" style="position: absolute; left: 10px; top: 0; width: 130px">
+<img src="images/obj_basket.png" alt="바구니" style="position: absolute; left: 22px; top: 118px; width: 106px">
+</div>
+<span aria-hidden="true" style="position: absolute; left: 96px; bottom: 120px; width: 6px; height: 26px; border-radius: 3px; background: #E2B23E; transform: rotate(-30deg)"></span>
+<span aria-hidden="true" style="position: absolute; left: 288px; bottom: 120px; width: 6px; height: 26px; border-radius: 3px; background: #E2B23E; transform: rotate(30deg)"></span>
+<div style="position: absolute; left: 50%; bottom: 280px; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; background: #E2B23E; color: #3D2C29; font-family: 'Jua', sans-serif; font-size: 19px; white-space: nowrap">신나요! 콤보 3</div>
+<p style="position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-size: 14px; color: #7A6660">바구니를 손가락으로 끌어요</p>
+</div>
+</div>
+</body>
+</html>

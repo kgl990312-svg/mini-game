@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안내 3·2·1 화나요</title>
+<!-- 정답 화면 (디자인 캔버스에서 변환). 이미지는 docs/html/images의 참고용 이미지. 구현에는 src/assets를 사용 -->
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#6E56CF}a:hover{color:#5A44B3}
+button:focus-visible{outline:3px solid #6E56CF;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFEDEA; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: 'Gowun Dodum', sans-serif; color: #3D2C29">
+<header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; flex-shrink: 0"><button style="height: 40px; padding: 0 14px 0 8px; border-radius: 20px; border: 0; background: rgba(255,255,255,.7); display: flex; align-items: center; gap: 2px; cursor: pointer; font-family: 'Jua', sans-serif; font-size: 15px; color: #3D2C29"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>나가기</button><button aria-label="소리 켜기 (지금 꺼짐)" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #7A6660"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg></button></header>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 24px 24px 0">
+<h1 style="margin: 0; text-align: center; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3; color: #3D2C29">화 덩어리를 톡톡 눌러<br>터뜨려요</h1>
+<div style="position: relative; width: 240px; height: 240px; margin-top: 40px">
+<img src="images/obj_angry_cloud.png" alt="빨간 구름 화 덩어리" style="position: absolute; left: 30px; top: 20px; width: 170px">
+<span aria-hidden="true" style="position: absolute; left: 108px; top: 92px; width: 64px; height: 64px; border-radius: 50%; border: 3px solid rgba(110,86,207,.45)"></span>
+<svg aria-hidden="true" width="92" height="110" viewBox="0 0 92 110" style="position: absolute; left: 126px; top: 116px"><path d="M30 8c0-5 9-5 9 0v40l4-2c0-5 9-5 9 0v6c0-5 9-5 9 0v6c0-5 9-5 9 0v22c0 14-9 24-24 24h-6C27 104 18 96 12 86L3 68c-3-5 4-10 8-6l9 10V8z" fill="#FFFFFF" stroke="#3D2C29" stroke-width="3" stroke-linejoin="round"></path></svg>
+</div>
+<div style="margin-top: 48px; width: 120px; height: 120px; border-radius: 60px; background: #FFFFFF; border: 3px solid #E9897F; display: flex; align-items: center; justify-content: center; font-family: 'Jua', sans-serif; font-size: 64px; color: #3D2C29">3</div>
+<p style="margin: 16px 0 0; font-size: 15px; color: #7A6660">곧 시작해요</p>
+</div>
+</div>
+</body>
+</html>
