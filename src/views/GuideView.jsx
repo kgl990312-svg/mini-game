@@ -41,6 +41,7 @@ export default function GuideView() {
           <img className="guide__finger" src={asset('P02/guide_finger.webp')} alt="" aria-hidden="true" width="80" height="110" />
         </div>
         <div className="guide__count" ref={countRef} aria-live="assertive">{n}</div>
+        <p className="guide__mission">🎲 콤보 미션: 콤보 {DATA.game.missionCombo}번 달성하기</p>
         <p className="guide__soon">곧 시작해요</p>
       </div>
     </View>

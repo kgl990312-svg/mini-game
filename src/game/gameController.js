@@ -10,6 +10,7 @@ export function createGame({ mood, area, fills, progressEl, onFinish }) {
   const g = {
     paused: false, inBreak: false, stopped: false, count: 0,
     segment: 0, items: {}, total: 0,   /* total: 끝난 구간 점수 합 */
+    bestCombo: 0, missionDone: false,  /* 콤보 미션: 게임 전체 최고 콤보 */
     t: 0, last: 0, raf: 0, breakTimer: 0, pendingBreak: null
   };
   area.innerHTML = '';
@@ -55,7 +56,20 @@ export function createGame({ mood, area, fills, progressEl, onFinish }) {
       if (g.t >= len) endSegment();
     }
     showScore();
+    checkMission();
     g.raf = requestAnimationFrame(tick);
+  }
+
+  /* 콤보 미션 성공: 처음 달성한 순간 한 번만 위쪽에 알림 (콤보 타임 안내와 겹치지 않게 위치를 다르게) */
+  function checkMission() {
+    if (g.missionDone || g.bestCombo < DATA.game.missionCombo) return;
+    g.missionDone = true;
+    const banner = document.createElement('div');
+    banner.className = 'combo-banner combo-banner--mission';
+    banner.setAttribute('role', 'status');
+    banner.innerHTML = '🎲 콤보 미션 성공!<small>게임이 끝나면 주사위를 받아요</small>';
+    area.appendChild(banner);
+    setTimeout(() => banner.remove(), 1600);
   }
 
   function endSegment() {
@@ -79,7 +93,7 @@ export function createGame({ mood, area, fills, progressEl, onFinish }) {
     g.segment += 1;
     setProgress(0);
     if (g.segment < 4) startSegment();
-    else { stop(); onFinish({ items: g.items, score: g.total }); }
+    else { stop(); onFinish({ items: g.items, score: g.total, bestCombo: g.bestCombo }); }
   }
 
   function stop() { g.stopped = true; cancelAnimationFrame(g.raf); clearTimeout(g.breakTimer); g.pendingBreak = null; }

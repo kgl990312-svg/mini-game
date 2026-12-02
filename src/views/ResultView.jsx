@@ -1,5 +1,6 @@
 /* P02-S05 결과 — 세 기분 공통 (2026-12-01 변경)
-   받은 아이템 4개 → '미션을 클리어해서 주사위를 받았어요!' → 나온 수(1~3)만큼 꾸미기에서 '다시 뽑기'
+   받은 아이템 4개 → 주사위 안내 팝업이 바로 뜨고 그 안에서 굴림 → 나온 수(1~3)만큼 꾸미기에서 '다시 뽑기'
+   (2026-12-02 변경, 이전: 결과 화면의 안내 박스 + [주사위 굴리기] 버튼을 눌러야 굴림)
    (2026-12-01 변경, 이전: 나온 수만큼 특별 아이템. 특별 아이템은 이제 다시 뽑기에서 30% 확률로 나옴) */
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
@@ -13,31 +14,41 @@ import ItemCard from '../components/ItemCard.jsx';
 /* 주사위: 0은 굴리기 전(눈 없음), 1~3은 나온 수 */
 const diceImg = (n) => asset(`P02/dice_${n}.webp`);
 const NUM_JOSA = { 1: '이', 2: '가', 3: '이' };   /* 1이 / 2가 / 3이 나왔어요 */
+const INTRO_DELAY = 900;   /* 받은 아이템 카드가 다 나타난 뒤 안내 팝업이 뜸 */
 [0, 1, 2, 3].forEach((n) => { new Image().src = diceImg(n); });
 
 export default function ResultView() {
   const { state, setState, go } = useApp();
   const { mood, items } = state;
+  /* 콤보 미션 (슬퍼요는 게임이 없어 미션 없음): 성공 2~3, 실패 응원 주사위 1, 슬퍼요 1~3 */
+  const mission = mood === 'sad' ? null : state.bestCombo >= DATA.game.missionCombo;
   const [face, setFace] = useState(0);
-  const [phase, setPhase] = useState('idle');   /* idle 굴리기 전 → rolling 굴러가는 중 → landed 멈춤(결과 보여 줌) → done 확인 누름 */
+  const [phase, setPhase] = useState('wait');   /* wait 팝업 뜨기 전 → intro 안내 팝업 → rolling 굴러가는 중 → landed 멈춤(결과 보여 줌) → done 확인 누름 */
   const [rolled, setRolled] = useState(0);      /* 나온 수 (0 = 아직 안 굴림) */
-  const timers = useRef({ spin: 0, done: 0 });
+  const timers = useRef({ spin: 0, done: 0, intro: 0 });
   const boxRef = useRef(null);
   const okRef = useRef(null);
   const stageRef = useRef(null);
   const goRef = useRef(null);
+  const rollRef = useRef(null);
 
-  useEffect(() => () => { clearInterval(timers.current.spin); clearTimeout(timers.current.done); }, []);
+  useEffect(() => {
+    const t = timers.current;
+    t.intro = setTimeout(() => setPhase('intro'), INTRO_DELAY);
+    return () => { clearInterval(t.spin); clearTimeout(t.done); clearTimeout(t.intro); };
+  }, []);
 
   /* 주사위 화면이 떠 있는 동안 뒤쪽 화면은 누르거나 Tab으로 갈 수 없게 (inert)
-     굴러가는 동안엔 주사위 화면에, 멈추면 [확인] 버튼에 초점 */
+     안내 팝업에선 [주사위 굴리기], 굴러가는 동안엔 주사위 화면, 멈추면 [확인] 버튼에 초점 */
+  const stageOpen = phase === 'intro' || phase === 'rolling' || phase === 'landed';
   useEffect(() => {
-    const open = phase === 'rolling' || phase === 'landed';
+    const open = stageOpen;
     const box = boxRef.current;
     [box, box?.parentElement.querySelector('.topbar')].forEach((el) => { if (el) el.inert = open; });
+    if (phase === 'intro') rollRef.current?.focus();
     if (phase === 'rolling') stageRef.current?.focus();
     if (phase === 'landed') okRef.current?.focus();
-  }, [phase]);
+  }, [phase, stageOpen]);
 
   /* 확인을 누르면: 작은 화면에선 특별 아이템과 꾸미기 버튼이 보이게 아래로 스크롤, 초점은 꾸미기 버튼으로 */
   useEffect(() => {
@@ -49,10 +60,10 @@ export default function ResultView() {
     goRef.current?.focus({ preventScroll: true });
   }, [phase]);
 
-  /* 굴리기: 화면이 어둡게 흐려지고 가운데 큰 주사위가 1.2초 굴러감 */
+  /* 굴리기: 안내 팝업의 주사위가 그 자리에서 1.2초 굴러감 */
   const roll = () => {
-    if (phase !== 'idle') return;
-    const n = 1 + Math.floor(Math.random() * 3);
+    if (phase !== 'intro') return;
+    const n = mission === null ? 1 + Math.floor(Math.random() * 3) : mission ? 2 + Math.floor(Math.random() * 2) : 1;
     let k = 0;
     setPhase('rolling');
     Sound.play('dice');
@@ -77,15 +88,6 @@ export default function ResultView() {
         <div className="result__items">
           {DATA.slots.map((s, i) => <ItemCard key={s} id={items[s]} small delay={150 + i * 120} />)}
         </div>
-        <div className="dice-box">
-          <div className="dice" role="img" aria-label={rolled ? `주사위 ${rolled}` : '주사위'}>
-            <img src={diceImg(rolled)} alt="" width="56" height="56" />
-          </div>
-          <p>미션을 클리어해서 주사위를 받았어요!<br />나온 수만큼 아이템을 다시 뽑을 수 있어요</p>
-        </div>
-        <button className="btn btn--secondary dice-btn" onClick={roll} disabled={phase !== 'idle'}>
-          {showReroll ? `주사위 굴리기 · ${rolled}${NUM_JOSA[rolled]} 나왔어요` : '주사위 굴리기'}
-        </button>
         {showReroll && (
           <p className="result__reroll">🎲 다시 뽑기 <b>{rolled}번</b>을 받았어요<br /><span>꾸미기에서 마음에 안 드는 아이템을 다시 뽑아요. 가끔 ✦ 특별 아이템도 나와요!</span></p>
         )}
@@ -93,15 +95,24 @@ export default function ResultView() {
         <button className="btn btn--primary" ref={goRef} onClick={() => go('decorate')} disabled={!showReroll}>말랑이 꾸미러 가기</button>
       </div>
 
-      {/* 주사위 굴리기 화면: 뒤가 어둡게 흐려지고 가운데 큰 주사위 */}
-      {(phase === 'rolling' || phase === 'landed') && (
+      {/* 주사위 안내 팝업: 뒤가 어둡게 흐려지고 가운데 큰 주사위 → [주사위 굴리기]를 누르면 그 자리에서 굴러감 */}
+      {stageOpen && (
         <div className="dice-stage" role="dialog" aria-modal="true" aria-label="주사위 굴리기" tabIndex={-1} ref={stageRef}>
-          <div className={'dice-stage__dice' + (phase === 'rolling' ? ' is-rolling' : ' is-landed')}>
+          <div className={'dice-stage__dice' + (phase === 'intro' ? ' is-intro' : phase === 'rolling' ? ' is-rolling' : ' is-landed')}>
             <img src={diceImg(face)} alt="" />
           </div>
           <p className="dice-stage__text" aria-live="polite">
-            {phase === 'rolling' ? '데굴데굴…' : <><b>{rolled}{NUM_JOSA[rolled]} 나왔어요!</b><br />다시 뽑기 {rolled}번을 받았어요</>}
+            {phase === 'intro' ? (mood === 'sad'
+              ? <>오늘도 수고한 당신을 위해<br /><b className="dice-stage__lead">특별한 주사위가 도착했어요</b></>
+              : mission
+                ? <><b className="dice-stage__lead">콤보 미션 성공!</b><br />주사위를 획득했어요<br />주사위를 굴려 특별한 아이템을 받아보세요</>
+                : <>아쉽게 콤보 미션은 놓쳤지만<br /><b className="dice-stage__lead">응원 주사위를 줄게요</b><br />주사위를 굴려 특별한 아이템을 받아보세요</>)
+              : phase === 'rolling' ? '데굴데굴…'
+              : <><b>{rolled}{NUM_JOSA[rolled]} 나왔어요!</b><br />다시 뽑기 {rolled}번을 받았어요</>}
           </p>
+          {phase === 'intro' && (
+            <button className="btn btn--primary dice-stage__ok" ref={rollRef} onClick={roll}>🎲 주사위 굴리기</button>
+          )}
           {phase === 'landed' && (
             <button className="btn btn--primary dice-stage__ok" ref={okRef} onClick={() => setPhase('done')}>확인</button>
           )}

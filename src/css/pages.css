@@ -65,6 +65,7 @@
 }
 .screen[data-current-mood="happy"] .guide__count { border-color: var(--color-happy-chip-border); }
 .guide__count.is-tick { animation: pop .35s ease-out; }
+.guide__mission { margin: 14px 0 0; padding: 6px 14px; border-radius: 999px; background: var(--color-card); font-size: var(--fs-small); color: var(--color-text); }
 .guide__soon { margin: 16px 0 0; font-size: var(--fs-label); color: var(--color-text-sub); }
 
 /* ── P02-S02 게임 ── */
@@ -109,6 +110,7 @@
   pointer-events: none; transform: translateX(-50%);
   animation: combo 1.4s ease-out forwards;
 }
+.combo-banner--mission { top: 12%; z-index: 7; background: var(--color-special-bg); border: 2px solid var(--color-special-border); animation-duration: 1.6s; }
 .combo-banner small { font-family: var(--font-body); font-size: var(--fs-secondary-button); }
 /* 좋아요·슬퍼요 말랑이를 잘못 누르면 도리도리 후 사라짐 */
 .piece.is-wrong { animation: wrong .45s ease-in-out forwards; }
@@ -233,15 +235,8 @@
 }
 .game-score b { font-family: var(--font-title); font-weight: 400; font-size: var(--fs-secondary-button); }
 .game-score.is-up { animation: badge-pop .3s ease-out; }
-.dice-box { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-tab); background: var(--color-card); display: flex; align-items: center; gap: 12px; }
-.dice-box p { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
-.dice { position: relative; flex-shrink: 0; width: 56px; height: 56px; }
-.dice img { display: block; width: 56px; height: 56px; }
-.dice.is-rolling { animation: roll .6s ease-out; }
-@keyframes roll { 0% { transform: rotate(0); } 60% { transform: rotate(320deg) scale(.9); } 100% { transform: rotate(360deg); } }
-.dice-btn { min-height: 44px; margin-top: 8px; font-size: var(--fs-body); }
 
-/* 주사위 굴리기 화면 (2026-12-01): 뒤는 어둡게 흐려지고 가운데 큰 주사위 */
+/* 주사위 안내 + 굴리기 화면 (2026-12-01, 2026-12-02 결과 화면에 뜨자마자 안내 팝업으로): 뒤는 어둡게 흐려지고 가운데 큰 주사위 */
 .dice-stage {
   position: absolute; inset: 0; z-index: 20;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
@@ -252,6 +247,8 @@
 @keyframes dice-stage-in { from { opacity: 0; } }
 .dice-stage__dice { width: 150px; height: 150px; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .3)); }
 .dice-stage__dice img { width: 100%; height: 100%; }
+.dice-stage__dice.is-intro { animation: dice-wiggle 1.6s ease-in-out infinite; }   /* 굴려 달라고 살짝 흔들림 */
+@keyframes dice-wiggle { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-10deg); } 80% { transform: rotate(8deg); } 90% { transform: rotate(-4deg); } }
 .dice-stage__dice.is-rolling { animation: dice-tumble .4s linear infinite; }
 .dice-stage__dice.is-landed { animation: dice-land .45s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes dice-tumble {
@@ -264,10 +261,11 @@
 @keyframes dice-land { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
 .dice-stage__text { margin: 0; min-height: 52px; text-align: center; color: #FFFFFF; font-size: var(--fs-body); line-height: 1.5; text-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
 .dice-stage__text b { font-family: var(--font-title); font-weight: 400; font-size: var(--fs-title-26); }
+.dice-stage__text .dice-stage__lead { font-size: var(--fs-title-min); }
 .dice-stage__ok { width: 200px; animation: appear .3s ease-out; }
 .dice-stage:focus { outline: none; }
 .dice-stage__ok:focus-visible { outline-color: #FFFFFF; }   /* 어두운 막 위에서도 초점 테두리가 보이게 */
-@media (prefers-reduced-motion: reduce) { .dice-stage__dice.is-rolling { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dice-stage__dice.is-rolling, .dice-stage__dice.is-intro { animation: none; } }
 
 /* ── P03 꾸미기 ── */
 .decorate { flex: 1; display: flex; flex-direction: column; padding: 0 var(--space-side-min) var(--space-bottom); overflow-y: auto; }
@@ -315,6 +313,9 @@
 /* 다시 뽑기 (2026-12-01): 주사위로 받은 횟수만큼, 뽑은 아이템은 목록에 추가 */
 .decorate__reroll { margin: 14px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .decorate__reroll-btn { width: 100%; min-height: 44px; font-size: var(--fs-body); }
+.decorate__reroll-btn.is-hint { animation: reroll-hint 1.2s ease-in-out infinite; }   /* 처음 누르기 전까지 커졌다 작아졌다 (2026-12-02) */
+@keyframes reroll-hint { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .decorate__reroll-btn.is-hint { animation: none; } }
 .decorate__news { margin: 0; min-height: 1.4em; font-size: var(--fs-small); color: var(--color-text-sub); text-align: center; }
 .list-card.is-fresh { animation: appear .4s ease-out; }
 /* 특별 아이템 축하 알림 (2026-12-01): 말랑이 위에 1.6초 반짝 */

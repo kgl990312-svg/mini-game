@@ -82,6 +82,7 @@ export function createAngryGame(area, game) {
       const bonus = comboTime();
       game.count += bonus ? cfg.comboScore : 1;
       combo += 1;
+      game.bestCombo = Math.max(game.bestCombo, combo);   /* 콤보 미션용 최고 콤보 */
       Sound.play('pop', { combo });
       if (bonus) { pc.el.classList.add('is-combo'); floatLabel(`+${cfg.comboScore}`, 'combo-label--score', pc); }
       if (combo === cfg.comboFrom) setComboTime(true);

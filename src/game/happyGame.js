@@ -89,6 +89,7 @@ export function createHappyGame(area, game) {
     }
     game.count += 1;
     combo += 1;
+    game.bestCombo = Math.max(game.bestCombo, combo);   /* 콤보 미션용 최고 콤보 */
     Sound.play('catch', { combo });
     catcher.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }], { duration: 200 });
     if (combo >= cfg.comboFrom) {

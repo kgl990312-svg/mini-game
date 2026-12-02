@@ -17,6 +17,7 @@ export default function DecorateView() {
   const [dress, setDress] = useState({ key: 0, on: false });   /* 입힐 때 말랑이 '쏙' 효과 */
   const [news, setNews] = useState('');   /* 다시 뽑기 결과 안내 (화면 + 화면 낭독기) */
   const [fresh, setFresh] = useState(null);   /* 방금 뽑은 아이템 (나타나는 효과) */
+  const [tried, setTried] = useState(false);  /* 다시 뽑기를 한 번이라도 눌렀는지 — 누르기 전엔 버튼이 커졌다 작아졌다 하며 위치를 알려 줌 */
   const [pop, setPop] = useState(null);       /* 특별 아이템 축하 알림 { id, key } — 1.6초 뒤 사라짐 */
   const saveTimer = useRef(0);
   const saving = useRef(false);   /* 저장을 두 번 눌러도 기록·다운로드는 한 번만 */
@@ -34,6 +35,7 @@ export default function DecorateView() {
     if (rerolls <= 0 || left === 0) return;
     const id = drawReroll(mood, slot, ids);
     if (!id) return;
+    setTried(true);
     setState((s) => ({
       ...s,
       rerolls: s.rerolls - 1,
@@ -123,7 +125,7 @@ export default function DecorateView() {
           })}
         </div>
         <div className="decorate__reroll">
-          <button className="btn btn--secondary decorate__reroll-btn" onClick={reroll} disabled={rerolls <= 0 || left === 0}>
+          <button className={'btn btn--secondary decorate__reroll-btn' + (!tried && rerolls > 0 && left > 0 ? ' is-hint' : '')} onClick={reroll} disabled={rerolls <= 0 || left === 0}>
             🎲 {DATA.slotLabel[slot]} 다시 뽑기 · 남은 {rerolls}번
           </button>
           <p className="decorate__news" aria-live="polite">

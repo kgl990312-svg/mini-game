@@ -62,6 +62,8 @@ export const DATA = {
   game: {
     segmentSeconds: 10,
     rerollSpecialRate: 0.3,   /* 다시 뽑기에서 특별 아이템이 나올 확률 */
+    /* 콤보 미션 (2026-12-02 결정): 게임 전체에서 최고 콤보 5 이상이면 성공 → 주사위 2~3, 실패하면 응원 주사위 1 */
+    missionCombo: 5,
     /* 화나요: 콤보 3부터 콤보 타임 — 세 말랑이가 섞여 나옴(화난 말랑이 50%), 1.5배 빨라지고 2초 만에 사라짐, 화난 말랑이 +2점 (2026-12-01 결정) */
     angry: { rateStart: 1, rateEnd: 3, lifeSeconds: 3, comboFrom: 3, comboRateBoost: 1.5, comboLifeSeconds: 2, comboAngryRate: 0.5, comboScore: 2 },
     happy: {
