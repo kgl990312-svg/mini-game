@@ -83,12 +83,12 @@ export default function App() {
   }, [go]);
 
   const toggleSound = useCallback(() => {
-    setSound((on) => {
-      const next = !on;
-      Sound.enabled = next;
-      if (next) Sound.unlock();   /* 브라우저는 누른 순간에만 소리를 켤 수 있음 */
-      return next;
-    });
+    /* 소리 켜기는 버튼을 누른 그 순간에 바로 처리 (브라우저는 누른 순간에만 소리를 켤 수 있음)
+       2026-12-02: 켜면 짧은 "쏙" 소리로 켜졌다고 알려 줌 (이전: 켜도 아무 소리 없음) */
+    const next = !Sound.enabled;
+    Sound.enabled = next;
+    if (next) { Sound.unlock(); Sound.play('dress'); }
+    setSound(next);
   }, []);
 
   const askExit = useCallback(() => {

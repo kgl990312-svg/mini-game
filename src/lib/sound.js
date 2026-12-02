@@ -25,6 +25,7 @@ export const Sound = {
   },
   play(name, opt) {
     if (!this.enabled || !this.ctx) return;
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});   /* 브라우저가 소리를 잠시 멈춰 뒀으면 다시 깨움 */
     try { this[name] && this[name](this.ctx.currentTime, opt || {}); } catch (e) { /* 소리가 안 나도 게임은 그대로 */ }
   },
 

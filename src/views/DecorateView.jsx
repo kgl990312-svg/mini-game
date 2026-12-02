@@ -112,6 +112,15 @@ export default function DecorateView() {
             <button key={s} className="tab" aria-pressed={s === slot} onClick={() => chooseSlot(s)}>{DATA.slotLabel[s]}</button>
           ))}
         </div>
+        {/* 다시 뽑기는 지금 고른 칸에서 뽑으니 탭 바로 아래 (2026-12-02, 이전: 목록 아래·저장 버튼 바로 위) */}
+        <div className="decorate__reroll">
+          <button className={'btn btn--secondary decorate__reroll-btn' + (!tried && rerolls > 0 && left > 0 ? ' is-hint' : '')} onClick={reroll} disabled={rerolls <= 0 || left === 0}>
+            🎲 {DATA.slotLabel[slot]} 다시 뽑기 · 남은 {rerolls}번
+          </button>
+          <p className="decorate__news" aria-live="polite">
+            {news || (rerolls <= 0 ? '다시 뽑기를 다 썼어요' : left === 0 ? '이 칸은 더 뽑을 아이템이 없어요' : '아이템을 다시 누르면 벗겨져요')}
+          </p>
+        </div>
         <div className="decorate__list">
           {ids.map((id) => {
             const isWorn = worn[slot] === id, sp = Item.isSpecial(id);
@@ -123,14 +132,6 @@ export default function DecorateView() {
               </button>
             );
           })}
-        </div>
-        <div className="decorate__reroll">
-          <button className={'btn btn--secondary decorate__reroll-btn' + (!tried && rerolls > 0 && left > 0 ? ' is-hint' : '')} onClick={reroll} disabled={rerolls <= 0 || left === 0}>
-            🎲 {DATA.slotLabel[slot]} 다시 뽑기 · 남은 {rerolls}번
-          </button>
-          <p className="decorate__news" aria-live="polite">
-            {news || (rerolls <= 0 ? '다시 뽑기를 다 썼어요' : left === 0 ? '이 칸은 더 뽑을 아이템이 없어요' : '아이템을 다시 누르면 벗겨져요')}
-          </p>
         </div>
         <button className="btn btn--primary decorate__save" onClick={save}>저장</button>
       </div>

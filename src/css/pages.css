@@ -284,7 +284,7 @@
   cursor: pointer;
 }
 .tab[aria-pressed="true"] { border-color: var(--color-text); background: var(--color-text); color: #FFFFFF; }
-.decorate__list { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-gap); }
+.decorate__list { margin: 14px 0 20px;display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-gap); }
 .list-card {
   position: relative;
   min-height: 128px;
@@ -311,7 +311,7 @@
 /* 세로가 짧은 화면(노트북 브라우저, 작은 폰)에서도 저장 버튼이 스크롤 없이 늘 보이게: 아래에 붙이고, 그 아래 여백은 배경색으로 덮음 */
 .decorate__save { position: sticky; bottom: var(--space-bottom); z-index: 1; box-shadow: var(--shadow-primary), 0 var(--space-bottom) 0 var(--color-bg); }
 /* 다시 뽑기 (2026-12-01): 주사위로 받은 횟수만큼, 뽑은 아이템은 목록에 추가 */
-.decorate__reroll { margin: 14px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.decorate__reroll { margin: 12px 0 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .decorate__reroll-btn { width: 100%; min-height: 44px; font-size: var(--fs-body); }
 .decorate__reroll-btn.is-hint { animation: reroll-hint 1.2s ease-in-out infinite; }   /* 처음 누르기 전까지 커졌다 작아졌다 (2026-12-02) */
 @keyframes reroll-hint { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
