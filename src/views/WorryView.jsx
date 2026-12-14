@@ -75,7 +75,7 @@ export default function WorryView() {
             ))}
           </div>
         </div>
-        <p className="worry__counsel">혼자 힘들 땐 이야기해도 괜찮아요<br />청소년상담 1388 (문자·카톡 가능) · 정신건강 위기상담 1577-0199 (24시간)</p>
+        <p className="worry__counsel">혼자 힘들 땐 이야기해도 괜찮아요<br />청소년상담 1388 (문자·카톡 가능) · 자살예방 상담 109 (24시간)</p>
       </div>
       {toast && (
         <div className="toast" role="status">
