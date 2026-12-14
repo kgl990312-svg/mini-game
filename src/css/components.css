@@ -133,7 +133,8 @@
 .popup__text { margin: 0; text-align: center; font-family: var(--font-title); font-size: var(--fs-popup); line-height: 1.45; }
 .popup__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-gap); }
 .popup__card--saved { padding: 26px 22px 22px; align-items: center; gap: 14px; }
-.popup__saved-title { margin: 0; font-family: var(--font-title); font-size: var(--fs-title-min); }
+.popup__saved-title { margin: 0; font-family: var(--font-title); font-size: var(--fs-title-min); text-align: center; }
+.popup__note { margin: 0; font-size: var(--fs-small); color: var(--color-text-sub); text-align: center; }   /* 저장 완료 팝업 안내 문구 (2026-12-14) */
 .popup__stack { width: 100%; display: flex; flex-direction: column; gap: var(--space-gap); margin-top: 6px; }
 
 /* 기분 색이 화면에 퍼지는 전환 */

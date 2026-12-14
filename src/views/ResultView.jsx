@@ -20,7 +20,7 @@ const INTRO_DELAY = 900;   /* 받은 아이템 카드가 다 나타난 뒤 안�
 export default function ResultView() {
   const { state, setState, go } = useApp();
   const { mood, items } = state;
-  /* 콤보 미션 (슬퍼요는 게임이 없어 미션 없음): 성공 2~3, 실패 응원 주사위 1, 슬퍼요 1~3 */
+  /* 콤보 미션 (슬퍼요는 게임이 없어 미션 없음): 성공 주사위 2~3, 실패 주사위 없이 다시 뽑기 1번, 슬퍼요 주사위 1~3 */
   const mission = mood === 'sad' ? null : state.bestCombo >= DATA.game.missionCombo;
   const [face, setFace] = useState(0);
   const [phase, setPhase] = useState('wait');   /* wait 팝업 뜨기 전 → intro 안내 팝업 → rolling 굴러가는 중 → landed 멈춤(결과 보여 줌) → done 확인 누름 */
@@ -34,7 +34,14 @@ export default function ResultView() {
 
   useEffect(() => {
     const t = timers.current;
-    t.intro = setTimeout(() => setPhase('intro'), INTRO_DELAY);
+    /* 콤보 미션 실패: 주사위 없이 다시 뽑기 1번만 주고 바로 결과 (2026-12-14, 이전: 항상 1이 나오는 '응원 주사위'를 굴림) */
+    if (mission === false) {
+      t.intro = setTimeout(() => {
+        setRolled(1); setState((s) => ({ ...s, rerolls: 1 })); setPhase('done');
+      }, INTRO_DELAY);
+    } else {
+      t.intro = setTimeout(() => setPhase('intro'), INTRO_DELAY);
+    }
     return () => { clearInterval(t.spin); clearTimeout(t.done); clearTimeout(t.intro); };
   }, []);
 
@@ -63,7 +70,7 @@ export default function ResultView() {
   /* 굴리기: 안내 팝업의 주사위가 그 자리에서 1.2초 굴러감 */
   const roll = () => {
     if (phase !== 'intro') return;
-    const n = mission === null ? 1 + Math.floor(Math.random() * 3) : mission ? 2 + Math.floor(Math.random() * 2) : 1;
+    const n = mission === null ? 1 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 2);
     let k = 0;
     setPhase('rolling');
     Sound.play('dice');
@@ -89,7 +96,9 @@ export default function ResultView() {
           {DATA.slots.map((s, i) => <ItemCard key={s} id={items[s]} small delay={150 + i * 120} />)}
         </div>
         {showReroll && (
-          <p className="result__reroll">🎲 다시 뽑기 <b>{rolled}번</b>을 받았어요<br /><span>꾸미기에서 마음에 안 드는 아이템을 다시 뽑아요. 가끔 ✦ 특별 아이템도 나와요!</span></p>
+          <p className="result__reroll">{mission === false
+            ? <>콤보 미션은 아쉽게 놓쳤어요<br />다시 뽑기는 <b>1번</b> 할 수 있어요</>
+            : <>다시 뽑기 <b>{rolled}번</b>을 받았어요</>}</p>
         )}
         <div className="result__spacer" />
         <button className="btn btn--primary" ref={goRef} onClick={() => go('decorate')} disabled={!showReroll}>말랑이 꾸미러 가기</button>
@@ -103,15 +112,13 @@ export default function ResultView() {
           </div>
           <p className="dice-stage__text" aria-live="polite">
             {phase === 'intro' ? (mood === 'sad'
-              ? <>오늘도 수고한 당신을 위해<br /><b className="dice-stage__lead">특별한 주사위가 도착했어요</b></>
-              : mission
-                ? <><b className="dice-stage__lead">콤보 미션 성공!</b><br />주사위를 획득했어요<br />주사위를 굴려 특별한 아이템을 받아보세요</>
-                : <>아쉽게 콤보 미션은 놓쳤지만<br /><b className="dice-stage__lead">응원 주사위를 줄게요</b><br />주사위를 굴려 특별한 아이템을 받아보세요</>)
+              ? <>끝까지 답해 줘서 고마워요<br /><b className="dice-stage__lead">주사위 하나 줄게요</b></>
+              : <><b className="dice-stage__lead">콤보 미션 성공!</b><br />주사위를 받았어요<br />굴린 수만큼 옷을 다시 뽑을 수 있어요</>)
               : phase === 'rolling' ? '데굴데굴…'
               : <><b>{rolled}{NUM_JOSA[rolled]} 나왔어요!</b><br />다시 뽑기 {rolled}번을 받았어요</>}
           </p>
           {phase === 'intro' && (
-            <button className="btn btn--primary dice-stage__ok" ref={rollRef} onClick={roll}>🎲 주사위 굴리기</button>
+            <button className="btn btn--primary dice-stage__ok" ref={rollRef} onClick={roll}>주사위 굴리기</button>
           )}
           {phase === 'landed' && (
             <button className="btn btn--primary dice-stage__ok" ref={okRef} onClick={() => setPhase('done')}>확인</button>

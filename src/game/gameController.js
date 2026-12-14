@@ -67,7 +67,7 @@ export function createGame({ mood, area, fills, progressEl, onFinish }) {
     const banner = document.createElement('div');
     banner.className = 'combo-banner combo-banner--mission';
     banner.setAttribute('role', 'status');
-    banner.innerHTML = '🎲 콤보 미션 성공!<small>게임이 끝나면 주사위를 받아요</small>';
+    banner.innerHTML = '콤보 미션 성공!<small>게임이 끝나면 주사위를 받아요</small>';
     area.appendChild(banner);
     setTimeout(() => banner.remove(), 1600);
   }

@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { Records } from '../lib/records.js';
-import { DATA, mallangTrimImg } from '../data/data.js';
+import { DATA, afterText, mallangTrimImg } from '../data/data.js';
 import View from '../components/View.jsx';
 import TopBar from '../components/TopBar.jsx';
 import LayeredMallang from '../components/LayeredMallang.jsx';
@@ -22,6 +22,16 @@ function groupByDay(list) {
   return Object.keys(days).sort().reverse().map((k) => ({ key: k, records: days[k].sort((a, b) => a.ts - b.ts) }));
 }
 
+/* 최근 7일 기분 요약 (2026-12-14): 기분별 횟수 + 끝나고 기분이 좋아진 횟수 */
+function weekSummary(list) {
+  const from = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const week = list.filter((r) => r.ts >= from);
+  const count = { angry: 0, happy: 0, sad: 0 };
+  week.forEach((r) => { count[r.mood] += 1; });
+  const better = week.filter((r) => r.after >= 1).length;
+  return { total: week.length, count, better };
+}
+
 /* 기록 시간: 예) 오후 3:20 */
 function timeLabel(d) {
   const h = d.getHours();
@@ -36,6 +46,7 @@ export default function RecordsView() {
   const [undo, setUndo] = useState(null);            /* 방금 정리한 기록 (되돌리기용) */
   const undoTimer = useRef(0);
   const days = useMemo(() => groupByDay(list), [list]);
+  const week = useMemo(() => weekSummary(list), [list]);
 
   useEffect(() => () => clearTimeout(undoTimer.current), []);
 
@@ -79,15 +90,31 @@ export default function RecordsView() {
           </div>
         ) : (
           <>
-            <div className="records__head">
+            {/* 위쪽을 한 덩어리로 (2026-12-14, 이전: 요약 상자 · '이 기기에만 저장돼요' · [기분 정리하기]가 세 층으로 쌓임) */}
+            <div className="records__summary">
+              <div className="records__summary-head">
+                <p className="records__summary-title">최근 7일 기분</p>
+                <button
+                  className={'records__tidy' + (tidying ? ' is-on' : '')}
+                  aria-pressed={tidying}
+                  onClick={() => setTidying((t) => !t)}
+                >
+                  {tidying ? '다 했어요' : '기분 정리하기'}
+                </button>
+              </div>
+              {week.total === 0 ? (
+                <p className="records__summary-line">최근 7일 동안 기록이 없어요</p>
+              ) : (
+                <>
+                  <p className="records__summary-line">
+                    {['angry', 'happy', 'sad'].map((m, i) => (
+                      <Fragment key={m}>{i > 0 && ' · '}{DATA.moods[m].label} <b>{week.count[m]}</b></Fragment>
+                    ))}
+                  </p>
+                  <p className="records__summary-line">놀고 나서 기분이 좋아졌어요 <b>{week.better}번</b></p>
+                </>
+              )}
               <p className="records__note">이 기기에만 저장돼요</p>
-              <button
-                className={'records__tidy' + (tidying ? ' is-on' : '')}
-                aria-pressed={tidying}
-                onClick={() => setTidying((t) => !t)}
-              >
-                {tidying ? '다 했어요' : '기분 정리하기'}
-              </button>
             </div>
             <div className="records__scroll">
               {days.map(({ key, records }) => {
@@ -112,6 +139,7 @@ export default function RecordsView() {
                             <LayeredMallang mood={r.mood} worn={r.worn} width={100} alt={`${label} 날 꾸민 말랑이`} />
                             <span className={`chip chip--${r.mood}`}>{label}</span>
                             <time className="record__time" dateTime={date.toISOString()}>{timeLabel(date)}</time>
+                            {r.after !== undefined && <span className="record__after">{afterText(r.mood).short[r.after]}</span>}
                           </div>
                         );
                       })}
